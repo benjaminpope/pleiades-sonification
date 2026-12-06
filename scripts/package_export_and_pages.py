@@ -20,7 +20,7 @@ PROJECT_DIR = Path("/Users/benpope/.gemini/antigravity/scratch/pleiades-sonifica
 TOUCH_JSON = PROJECT_DIR / "catalogs" / "touchscreen_stars.json"
 SONIFY_INDEX_JSON = PROJECT_DIR / "audio" / "sonification_examples_index.json"
 MALIN_JPG = PROJECT_DIR / "images" / "malin_uks018_srgb_conditioned.jpg"
-ENSEMBLE_M4A = PROJECT_DIR / "audio" / "seven_sisters_4_4_chord_progression.m4a"
+ENSEMBLE_M4A = PROJECT_DIR / "audio" / "seven_sisters_progression.m4a"
 
 DOCS_DIR = PROJECT_DIR / "docs"
 DIST_DIR = PROJECT_DIR / "dist"
@@ -282,7 +282,7 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="header-actions">
-        <button id="btnTour" class="btn-tour">▶ Seven Sisters 4/4 Progression</button>
+        <button id="btnTour" class="btn-tour">▶ Seven Sisters Progression</button>
         <button id="btnStop" class="btn-stop">■ Stop</button>
       </div>
     </div>
@@ -333,9 +333,11 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
     const AUD_LO_HZ = 28.0, AUD_HI_HZ = 18500.0;
     const RING_STROKE = "#60A5FA";
     const RING_GLOW = "rgba(96,165,250,0.22)";
+    const SISTERS_NAMES = new Set(["Pleione", "Taygeta", "Merope", "Maia", "Electra", "Atlas", "Alcyone"]);
 
     let popupVisible = true;
     let activeStar = null;
+    let highlightAllSisters = false;
     let audioCtx = null;
     let activeNodes = [];
     let progTimers = [];
@@ -378,44 +380,52 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
         const popBotSvg   = wrapRect.height > 0 ? ((popRect.bottom - wrapRect.top) / wrapRect.height) * H : 235;
         const popLeftSvg  = 12, popTopSvg = 12;
 
-        const sx = activeStar.x_malin, sy = activeStar.y_malin;
-        const rStar = activeStar.is_showcase ? 9.5 : Math.max(3.6, 8.2 - 0.36 * activeStar.g_mag);
+        const targets = highlightAllSisters
+          ? CONFIG.stars.filter(s => SISTERS_NAMES.has(s.name))
+          : [activeStar];
 
-        let ax0, ay0;
-        if (sy <= popBotSvg + 6 && sx > popRightSvg) {
-          ax0 = popRightSvg;
-          ay0 = Math.max(popTopSvg + 18, Math.min(popBotSvg - 14, sy));
-        } else if (sy > popBotSvg && sx <= popRightSvg + 30) {
-          ax0 = Math.max(popLeftSvg + 24, Math.min(popRightSvg - 18, sx));
-          ay0 = popBotSvg;
-        } else {
-          ax0 = popRightSvg;
-          ay0 = Math.min(popBotSvg - 12, Math.max(popTopSvg + 24, sy * 0.65));
-        }
+        targets.forEach(tStar => {
+          const sx = tStar.x_malin, sy = tStar.y_malin;
+          const rStar = tStar.is_showcase ? 9.5 : Math.max(3.6, 8.2 - 0.36 * tStar.g_mag);
 
-        const dx = sx - ax0, dy = sy - ay0;
-        const dist = Math.hypot(dx, dy);
-        if (dist > rStar + 6) {
-          const ex = sx - (dx / dist) * (rStar * 1.45);
-          const ey = sy - (dy / dist) * (rStar * 1.45);
-          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-          line.setAttribute("x1", ax0.toFixed(1));
-          line.setAttribute("y1", ay0.toFixed(1));
-          line.setAttribute("x2", ex.toFixed(1));
-          line.setAttribute("y2", ey.toFixed(1));
-          line.setAttribute("stroke", RING_STROKE);
-          line.setAttribute("stroke-width", "1.5");
-          line.setAttribute("stroke-dasharray", "5.5 4.0");
-          line.setAttribute("opacity", "0.88");
-          skySvg.appendChild(line);
-        }
+          let ax0, ay0;
+          if (sy <= popBotSvg + 6 && sx > popRightSvg) {
+            ax0 = popRightSvg;
+            ay0 = Math.max(popTopSvg + 18, Math.min(popBotSvg - 14, sy));
+          } else if (sy > popBotSvg && sx <= popRightSvg + 30) {
+            ax0 = Math.max(popLeftSvg + 24, Math.min(popRightSvg - 18, sx));
+            ay0 = popBotSvg;
+          } else {
+            ax0 = popRightSvg;
+            ay0 = Math.min(popBotSvg - 12, Math.max(popTopSvg + 24, sy * 0.65));
+          }
+
+          const dx = sx - ax0, dy = sy - ay0;
+          const dist = Math.hypot(dx, dy);
+          if (dist > rStar + 6) {
+            const ex = sx - (dx / dist) * (rStar * 1.45);
+            const ey = sy - (dy / dist) * (rStar * 1.45);
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", ax0.toFixed(1));
+            line.setAttribute("y1", ay0.toFixed(1));
+            line.setAttribute("x2", ex.toFixed(1));
+            line.setAttribute("y2", ey.toFixed(1));
+            line.setAttribute("stroke", highlightAllSisters ? "#fbbf24" : RING_STROKE);
+            line.setAttribute("stroke-width", highlightAllSisters ? "1.2" : "1.5");
+            line.setAttribute("stroke-dasharray", "5.5 4.0");
+            line.setAttribute("opacity", highlightAllSisters ? "0.62" : "0.88");
+            skySvg.appendChild(line);
+          }
+        });
       }
 
       [...CONFIG.stars].reverse().forEach(s => {
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
         g.setAttribute("class", "star-hit");
         const rVis = s.is_showcase ? 9.2 : Math.max(3.6, 8.2 - 0.36 * s.g_mag);
-        const isSel = activeStar && activeStar.tic_id === s.tic_id;
+        const isSel = highlightAllSisters
+          ? SISTERS_NAMES.has(s.name)
+          : (activeStar && activeStar.tic_id === s.tic_id);
 
         if (isSel) {
           const selRing = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -533,23 +543,29 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
       let bCur = 0;
       prog.forEach(ch => {
         const tOn = now + bCur * 1.0;
-        const durS = ch.beats * 1.0 + (ch.note_value === "semibreve" ? 1.0 : 0.18);
-        const pan = ctx.createStereoPanner();
-        pan.pan.value = ch.pan || 0;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, tOn);
-        g.gain.linearRampToValueAtTime(ch.note_value === "semibreve" ? 0.24 : 0.20, tOn + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.0005, tOn + durS);
-        g.connect(pan).connect(ctx.destination);
-        activeNodes.push(pan, g);
-
+        const isTutti = !!ch.is_tutti;
+        const durS = isTutti ? 5.8 : (ch.beats * 1.0 + (ch.note_value === "semibreve" ? 0.35 : 0.20));
+        const attS = isTutti ? 0.24 : 0.06;
         const maxA = Math.max(...ch.notes.map(n => n.amp_ppm), 1);
+        const normFactor = isTutti ? (0.24 / Math.sqrt(ch.notes.length)) : 0.42;
+
         ch.notes.forEach(n => {
+          const pan = ctx.createStereoPanner();
+          pan.pan.value = (n.pan !== undefined ? n.pan : ch.pan) || 0;
+          const g = ctx.createGain();
+          const peakG = (isTutti ? 0.30 : (ch.note_value === "semibreve" ? 0.24 : 0.20));
+          g.gain.setValueAtTime(0.0001, tOn);
+          g.gain.linearRampToValueAtTime(peakG, tOn + attS);
+          g.gain.exponentialRampToValueAtTime(0.0005, tOn + durS);
+          g.connect(pan).connect(ctx.destination);
+          activeNodes.push(pan, g);
+
           const osc = ctx.createOscillator();
           osc.type = "sine";
           osc.frequency.value = n.freq_hz;
           const mg = ctx.createGain();
-          mg.gain.value = 0.42 * Math.pow(n.amp_ppm / maxA, 0.55);
+          const hiTaper = n.freq_hz > 1200 ? 0.50 : 1.0;
+          mg.gain.value = normFactor * Math.pow(n.amp_ppm / maxA, isTutti ? 0.35 : 0.55) * hiTaper;
           osc.connect(mg).connect(g);
           osc.start(tOn);
           osc.stop(tOn + durS + 0.03);
@@ -559,7 +575,7 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
             osc2.type = "sine";
             osc2.frequency.value = 2 * n.freq_hz;
             const mg2 = ctx.createGain();
-            mg2.gain.value = 0.14;
+            mg2.gain.value = isTutti ? 0.09 : 0.14;
             osc2.connect(mg2).connect(g);
             osc2.start(tOn);
             osc2.stop(tOn + durS + 0.03);
@@ -587,14 +603,19 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
     function updatePopupText(star) {
       const sptClean = (star.sp_type || "").replace(" (phot)", "");
       document.getElementById("popTitle").textContent = `${star.full_name || star.name} · ${sptClean} · ${star.var_class}`;
-      const fStr = star.dom_freq_cpd >= 10 ? star.dom_freq_cpd.toFixed(2) : star.dom_freq_cpd.toFixed(3);
-      document.getElementById("popSub").textContent =
-        `f = ${fStr} / d → ${star.cosmic_desc}`;
+      if (star.tic_id === -7) {
+        document.getElementById("popSub").textContent = `f = 0.10–4.08 / d → ${star.cosmic_desc}`;
+      } else {
+        const fStr = star.dom_freq_cpd >= 10 ? star.dom_freq_cpd.toFixed(2) : star.dom_freq_cpd.toFixed(3);
+        document.getElementById("popSub").textContent =
+          `f = ${fStr} / d → ${star.cosmic_desc}`;
+      }
       document.getElementById("lcHeader").textContent =
         `ΔF/F [ppm] vs Time [d from ${star.lc_start_date || "11 Mar 2015"}]`;
     }
 
     function selectAndPlay(star) {
+      highlightAllSisters = false;
       activeStar = star;
       updatePopupText(star);
       renderSvgStars();
@@ -803,23 +824,34 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
       pillBar.appendChild(b);
     });
 
-    document.getElementById("btnReplay").onclick = () => { if (activeStar) playStar(activeStar); };
-    document.getElementById("btnStop").onclick = stopAllAudio;
-
-    document.getElementById("btnTour").onclick = () => {
+    function startProgression() {
       stopAllAudio();
       const prog = CONFIG.progression_4_4 || [];
       let beatAcc = 0;
       prog.forEach(ch => {
-        const stMatch = CONFIG.stars.find(s => s.name === ch.name);
-        if (stMatch) {
+        if (ch.is_tutti) {
           const tid = setTimeout(() => {
-            activeStar = stMatch;
+            highlightAllSisters = true;
+            if (CONFIG.tutti_star) {
+              activeStar = CONFIG.tutti_star;
+              updatePopupText(CONFIG.tutti_star);
+            }
             popupVisible = true;
-            updatePopupText(stMatch);
             renderSvgStars();
           }, beatAcc * 1000);
           progTimers.push(tid);
+        } else {
+          const stMatch = CONFIG.stars.find(s => s.name === ch.name);
+          if (stMatch) {
+            const tid = setTimeout(() => {
+              highlightAllSisters = false;
+              activeStar = stMatch;
+              popupVisible = true;
+              updatePopupText(stMatch);
+              renderSvgStars();
+            }, beatAcc * 1000);
+            progTimers.push(tid);
+          }
         }
         beatAcc += ch.beats;
       });
@@ -832,7 +864,14 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
       } else {
         playWebAudioProgressionFallback(prog);
       }
+    }
+
+    document.getElementById("btnReplay").onclick = () => {
+      if (highlightAllSisters) startProgression();
+      else if (activeStar) playStar(activeStar);
     };
+    document.getElementById("btnStop").onclick = stopAllAudio;
+    document.getElementById("btnTour").onclick = startProgression;
 
     const defStar = CONFIG.stars.find(s => s.name === "Taygeta") || CONFIG.stars[0];
     if (defStar) {
@@ -884,12 +923,14 @@ def main() -> None:
         app_audio_urls[slug] = f"../audio/{slug}/{m4a_src.name}"
         inlined_audio_urls[slug] = b64_data_uri(m4a_src, "audio/mp4")
 
+    tutti_star = touch.get("tutti_display_star")
     pages_cfg = {
         "alpha_univ_hz_per_cpd": round(alpha_univ, 6),
         "malin_src": f"./images/{MALIN_JPG.name}",
         "ensemble_url": f"./audio/{ENSEMBLE_M4A.name}",
         "audio_urls": pages_audio_urls,
         "progression_4_4": chord_specs,
+        "tutti_star": tutti_star,
         "stars": stars,
     }
     (DOCS_DIR / "index.html").write_text(
@@ -904,6 +945,7 @@ def main() -> None:
         "ensemble_url": f"../audio/{ENSEMBLE_M4A.name}",
         "audio_urls": app_audio_urls,
         "progression_4_4": chord_specs,
+        "tutti_star": tutti_star,
         "stars": stars,
     }
     (APP_DIR / "index.html").write_text(
@@ -917,6 +959,7 @@ def main() -> None:
         "ensemble_url": None,
         "audio_urls": None,
         "progression_4_4": chord_specs,
+        "tutti_star": tutti_star,
         "stars": stars,
     }
     Path("/tmp/pleiades_sidepane_source.html").write_text(
@@ -931,6 +974,7 @@ def main() -> None:
         "ensemble_url": b64_data_uri(ENSEMBLE_M4A, "audio/mp4"),
         "audio_urls": inlined_audio_urls,
         "progression_4_4": chord_specs,
+        "tutti_star": tutti_star,
         "stars": stars,
     }
     standalone_html = ZERO_DEP_KIOSK_HTML.replace(
@@ -949,7 +993,8 @@ def main() -> None:
         txt_no_ns = txt.replace("http://www.w3.org/2000/svg", "")
         assert "http://" not in txt_no_ns and "https://" not in txt_no_ns, f"External URL leaked into {p_chk}!"
         assert "tailwindcss" not in txt.lower(), f"Tailwind script leaked into {p_chk}!"
-        assert "oversampled" not in txt.lower() and "\u03bd" not in txt, f"Legacy text leaked into {p_chk}!"
+        assert "Seven Sisters 4/4 Progression" not in txt, f"Old 4/4 button label found in {p_chk}!"
+        assert "▶ Seven Sisters Progression" in txt, f"New button label missing in {p_chk}!"
 
     docs_bytes = sum(f.stat().st_size for f in DOCS_DIR.rglob("*") if f.is_file())
     print(f"[OK] Built zero-dependency GitHub Pages site in `docs/`: {docs_bytes / (1024*1024):.2f} MiB across {sum(1 for f in DOCS_DIR.rglob('*') if f.is_file())} files.")

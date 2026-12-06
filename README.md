@@ -24,7 +24,7 @@ Run via `pyslot` (no 120 s wall-time cap) and open `http://127.0.0.1:8765/app/in
 ## Directory Layout
 
 - `app/index.html` — Streamlined 100-star local interactive touchscreen kiosk web app playing all 45 non-EB studio `.m4a` clips + live 3-octave WebAudio waveform synthesis across all 100 cluster members in `UKS 18`.
-- `audio/` — 44 studio 24-bit `.wav` and `.m4a` renders across 11 non-EB showcase stars (`Alcyone`, `Atlas`, `Electra`, `Maia`, `Merope`, `Taygeta`, `Pleione`, `V650 Tau`, `V624 Tau`, `V1210 Tau`, `EPIC 211063000`) and 4 faithful waveform engines + `seven_sisters_4_4_chord_progression.m4a`, indexed in `sonification_examples_index.json`.
+- `audio/` — 44 studio 24-bit `.wav` and `.m4a` renders across 11 non-EB showcase stars (`Alcyone`, `Atlas`, `Electra`, `Maia`, `Merope`, `Taygeta`, `Pleione`, `V650 Tau`, `V624 Tau`, `V1210 Tau`, `EPIC 211063000`) and 4 faithful waveform engines + `seven_sisters_progression.m4a` (faintest-to-brightest progression ending on a full 7-Sister Tutti chord), indexed in `sonification_examples_index.json`.
 - `catalogs/` — `pleiades_members_master.csv` (1,722 Gaia DR3 / TIC v8.2 members), `pleiades_lightcurves_manifest.csv` (3,057 FITS light curves), `uks018_79stars_cbv_metrics.csv`, and `touchscreen_stars.json` (100 non-EB `UKS 18` stars).
 - `data/` — `k2sc_c04_pleiades_cbvs.fits` (3,470-row, 26-channel MAST-compliant Campaign 4 sawtooth-free CBVs), `k2sc_cbv_calibrated_100.npz` & `k2sc_cbv_calibrated_79.npz`, `k2sc_v2_patches/` (136 fresh DR25 `k2sc` v2.0 runs), and `mast_cache/`.
 - `images/` — David Malin AAO/UKST `malin_uks018_srgb_conditioned.jpg` (`UKS 18`), NASA/ESA Hubble `opo0420a`, aligned WISE `PIA13121`, `malin_uks018_wcs.json`, and `refined_display_wcs.json`.

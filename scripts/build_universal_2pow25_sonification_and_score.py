@@ -704,7 +704,7 @@ UNIVERSAL_KIOSK_100_HTML = r"""<!DOCTYPE html>
       </div>
       <div class="flex items-center gap-1.5 text-xs">
         <button id="btnTour" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition">
-          ▶ Seven Sisters 4/4 Progression
+          ▶ Seven Sisters Progression
         </button>
         <button id="btnStop" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-medium transition">
           ■ Stop
@@ -1481,7 +1481,7 @@ def main() -> None:
     kiosk_cfg = {
         "alpha_univ_hz_per_cpd": round(ALPHA_UNIV_HZ_PER_CPD, 6),
         "malin_src": "../images/malin_uks018_srgb_conditioned.jpg",
-        "ensemble_url": "../audio/seven_sisters_4_4_chord_progression.m4a",
+        "ensemble_url": "../audio/seven_sisters_progression.m4a",
         "audio_urls": audio_urls,
         "progression_4_4": chord_specs,
         "stars": selected_stars,
