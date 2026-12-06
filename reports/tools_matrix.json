@@ -1,0 +1,296 @@
+{
+  "generated_by": "sonify-tools",
+  "environment": {
+    "venv_path": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/.venv",
+    "python_version": "3.12.12",
+    "platform": "macOS ARM64",
+    "venv_size_mb": 577.41,
+    "package_count": 159,
+    "heavy_ml_or_gui_deps": false
+  },
+  "tools": [
+    {
+      "name": "numpy + scipy + soundfile (custom modal & audification engine)",
+      "installed": true,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "soundfile": "0.14.0"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.008,
+        "output_duration_s": 2.0,
+        "rms": 0.387889,
+        "subtype": "PCM_24"
+      },
+      "headless_wav_snippet": "import numpy as np, soundfile as sf\nt = np.linspace(0, 3.0, int(44100 * 3.0), endpoint=False)\nsig = np.sum(amps[:, None] * np.cos(2 * np.pi * freqs_hz[:, None] * t + phases[:, None]), axis=0)\nsig = sig / (np.max(np.abs(sig)) + 1e-12) * 0.7\nsf.write('star_modal.wav', sig.astype(np.float32), 44100, subtype='PCM_24')",
+      "best_fit_variability": [
+        "SPB g-mode pulsators (Alcyone, Atlas, Electra, Merope, Taygeta, Pleione)",
+        "delta Scuti p-mode pulsators (pre-whitened chords & TESS direct audification)",
+        "Solar-like oscillators (direct bandpass audification)"
+      ],
+      "caveats": "Best primary synthesis engine for exact mathematical control over frequency ratios (nu_j / nu_k), rotational beating, and perceptual amplitude compression."
+    },
+    {
+      "name": "pedalboard",
+      "installed": true,
+      "versions": {
+        "pedalboard": "0.9.26"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.017,
+        "output_duration_s": 2.0,
+        "rms": 0.426493,
+        "channels": 2
+      },
+      "headless_wav_snippet": "from pedalboard import Pedalboard, HighpassFilter, Reverb, Limiter\nfrom pedalboard.io import AudioFile\nboard = Pedalboard([HighpassFilter(40.0), Reverb(room_size=0.35, wet_level=0.2), Limiter(threshold_db=-1.0)])\nout = board(stereo_float32, 44100)\nwith AudioFile('mastered.wav', 'w', 44100, out.shape[0]) as f:\n    f.write(out)",
+      "best_fit_variability": [
+        "All classes (post-processing, spatial reverb, EQ, and brickwall peak limiting for kiosk/web WAV assets)"
+      ],
+      "caveats": "Expects float32 arrays of shape (channels, samples) rather than (samples, channels)."
+    },
+    {
+      "name": "strauss (Spectralizer)",
+      "installed": true,
+      "versions": {
+        "strauss": "1.0.3"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.02,
+        "output_duration_s": 2.0,
+        "rms": 0.181253,
+        "channels": 2
+      },
+      "headless_wav_snippet": "from strauss.generator import Spectralizer\nfrom strauss.score import Score\nfrom strauss.sources import Objects\nfrom strauss.sonification import Sonification\ngen = Spectralizer()\ngen.modify_preset({'min_freq': 88.0, 'max_freq': 1760.0, 'note_length': 4.0, 'interpolation_type': 'preserve_power', 'equal_loudness_normalisation': True, 'fit_spec_multiples': True})\nsources = Objects(['pitch', 'spectrum'])\nsources.fromdict({'pitch': [0], 'spectrum': [amp_spectrum]})\nsources.apply_mapping_functions()\nsoni = Sonification(Score([['A3']], 4.0), sources, gen, 'stereo')\nsoni.render()\nsoni.save_stereo('star_spec.wav', master_volume=0.85)",
+      "best_fit_variability": [
+        "SPB and delta Scuti full Lomb-Scargle periodograms (modes + red-noise/granulation continuum)",
+        "Solar-like power-excess envelopes",
+        "Time-evolving spectrograms (2-D spectrum arrays)"
+      ],
+      "caveats": "Class name is spelled Spectralizer (with z). Must include scalar 'pitch': [0] in Objects. Use save_stereo() instead of save_combined() to avoid ffmpeg/temp files. CRITICAL: match f_min/f_max == nu_min/nu_max to prevent affine pitch-interval distortion."
+    },
+    {
+      "name": "strauss (Synthesizer)",
+      "installed": true,
+      "versions": {
+        "strauss": "1.0.3"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.505,
+        "output_duration_s": 2.0,
+        "rms": 0.369512,
+        "channels": 2
+      },
+      "headless_wav_snippet": "from strauss.generator import Synthesizer\nfrom strauss.score import Score\nfrom strauss.sources import Objects\nfrom strauss.sonification import Sonification\ngen = Synthesizer()\ngen.load_preset('pitch_mapper')\ngen.modify_preset({'note_length': 4.0})\nsources = Objects(['pitch', 'pitch_shift', 'time_evo'])\nsources.fromdict({'pitch': 0, 'pitch_shift': flux, 'time_evo': time})\nsources.apply_mapping_functions(map_lims={'pitch': (0, 1), 'pitch_shift': ('0%', '100%'), 'time_evo': ('0%', '100%')})\nsoni = Sonification(Score([['A3']], 4.0), sources, gen, 'stereo')\nsoni.render()\nsoni.save_stereo('star_rot.wav', master_volume=0.85)",
+      "best_fit_variability": [
+        "Maia 10.29 d chemical spot rotation",
+        "Spotted FGKM dwarfs with evolving starspots",
+        "Eclipsing binaries and spatialized multi-star cluster tours"
+      ],
+      "caveats": "Map continuous light curves to 'pitch_shift' (evolvable), keeping 'pitch' static (selects chord index). Always include '%' in percentile limits ('0%', '100%')."
+    },
+    {
+      "name": "astronify",
+      "installed": true,
+      "versions": {
+        "astronify": "0.11",
+        "pyo": "1.1.0"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.958,
+        "output_duration_s": 1.8692,
+        "rms": 0.033625,
+        "channels": 2
+      },
+      "headless_wav_snippet": "from astropy.table import Table\nfrom astronify.series import SoniSeries\nsoni = SoniSeries(Table({'time': time_binned, 'flux': flux_binned}))\nsoni.note_spacing = 0.015\nsoni.note_duration = 0.08\nsoni.pitch_mapper.pitch_map_args['pitch_range'] = [220, 880]\nsoni.sonify()\nsoni.write('star_astronify.wav')",
+      "best_fit_variability": [
+        "Smooth rotational spot curves (Maia, single-period FGKM dwarfs)",
+        "Eclipsing binary dips (HD 23642, HCG 76)",
+        "Binned flare light curves and standardized MAST accessibility baseline"
+      ],
+      "caveats": "SoniSeries.write() automatically reinitializes pyo.Server(audio='offline') so WAV export is 100% headless-safe on macOS ARM64 (do not call .play()). Bin light curves to ~150-400 points first to avoid creating tens of thousands of pyo Sine oscillators. Poor fit for multi-mode SPB/delta Scuti pulsators (FM warble)."
+    },
+    {
+      "name": "pyo",
+      "installed": true,
+      "versions": {
+        "pyo": "1.1.0"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.045,
+        "output_duration_s": 2.0027,
+        "rms": 0.308274,
+        "channels": 1
+      },
+      "headless_wav_snippet": "import pyo\ns = pyo.Server(sr=44100, nchnls=1, audio='offline', ichnls=0).boot()\ns.recordOptions(dur=2.0, filename='pyo_out.wav', fileformat=0, sampletype=0)\nosc = pyo.Sine(freq=[261.63, 366.92, 523.25], mul=[0.35, 0.22, 0.14]).mix(1).out()\ns.start()\ns.shutdown()",
+      "best_fit_variability": [
+        "Custom offline polyphonic/FM/granular synthesis",
+        "Backend for astronify"
+      ],
+      "caveats": "Always pass audio='offline' and ichnls=0 in headless scripts; prints a benign WxPython GUI warning on import."
+    },
+    {
+      "name": "pretty_midi",
+      "installed": true,
+      "versions": {
+        "pretty_midi": "0.2.11.post0"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.014,
+        "midi_bytes": 76,
+        "rms": 0.147052
+      },
+      "headless_wav_snippet": "import pretty_midi, soundfile as sf\npm = pretty_midi.PrettyMIDI()\ninst = pretty_midi.Instrument(program=0)\ninst.notes.append(pretty_midi.Note(velocity=100, pitch=60, start=0.0, end=2.0))\npm.instruments.append(inst)\npm.write('star.mid')\nwav = pm.synthesize(fs=44100)\nsf.write('star_midi.wav', wav / (abs(wav).max() + 1e-9) * 0.8, 44100)",
+      "best_fit_variability": [
+        "Quantized asteroseismic chord notation / DAW export",
+        "Flare-event rhythmic timelines"
+      ],
+      "caveats": "Standard 12-TET MIDI notes quantize microtonal asteroseismic intervals unless pitch-bend events are added per channel."
+    },
+    {
+      "name": "mido",
+      "installed": true,
+      "versions": {
+        "mido": "1.3.3"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": false,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.0,
+        "midi_bytes": 35
+      },
+      "headless_wav_snippet": "import mido\nmid = mido.MidiFile()\ntrk = mido.MidiTrack()\nmid.tracks.append(trk)\ntrk.append(mido.Message('note_on', note=60, velocity=90, time=0))\ntrk.append(mido.Message('note_off', note=60, velocity=0, time=960))\nmid.save('out.mid')",
+      "best_fit_variability": [
+        "MIDI file I/O and microtonal pitch-wheel messaging"
+      ],
+      "caveats": "MIDI-only (no built-in audio synthesizer); does not expose mido.__version__ (use importlib.metadata.version('mido'))."
+    },
+    {
+      "name": "MIDIUtil",
+      "installed": true,
+      "versions": {
+        "MIDIUtil": "1.2.1"
+      },
+      "mac_arm64_wheel": false,
+      "headless_wav_verified": false,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.001,
+        "midi_bytes": 54
+      },
+      "headless_wav_snippet": "from midiutil import MIDIFile\nmf = MIDIFile(1)\nmf.addTempo(0, 0, 120)\nmf.addNote(0, 0, 60, 0, 2, 100)\nwith open('out.mid', 'wb') as f:\n    mf.writeFile(f)",
+      "best_fit_variability": [
+        "Simple multi-track MIDI score export"
+      ],
+      "caveats": "Pure-Python sdist; MIDI-only (requires external synth or SoundFont for WAV)."
+    },
+    {
+      "name": "tones",
+      "installed": true,
+      "versions": {
+        "tones": "1.2.0"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": true,
+      "smoke_test": {
+        "status": "PASS",
+        "elapsed_s": 0.035,
+        "output_duration_s": 2.0,
+        "rms": 0.344575
+      },
+      "headless_wav_snippet": "from tones import SINE_WAVE\nfrom tones.mixer import Mixer\nm = Mixer(44100, 0.5)\nm.create_track(0, SINE_WAVE, attack=0.05, decay=0.1)\nm.add_tone(0, frequency=261.63, duration=2.0)\nm.write_wav('tones_out.wav')",
+      "best_fit_variability": [
+        "Lightweight diagnostic beep/chord prototyping"
+      ],
+      "caveats": "Minimal feature set; superseded by numpy+soundfile+pedalboard for production audio."
+    },
+    {
+      "name": "sonoUno",
+      "installed": false,
+      "versions": {
+        "pypi_latest": "3.1.0"
+      },
+      "mac_arm64_wheel": false,
+      "headless_wav_verified": false,
+      "smoke_test": {
+        "status": "SKIPPED_INCOMPATIBLE",
+        "reason": "PyPI 3.1.0 sdist calls removed platform.dist() and hard-requires wxPython, pygame, and oct2py (GNU Octave)."
+      },
+      "headless_wav_snippet": null,
+      "best_fit_variability": [
+        "Interactive desktop/web accessible multimodal GUI (via sonoUno-web, not PyPI 3.1.0)"
+      ],
+      "caveats": "Not suitable for headless Python 3.12 batch audio generation."
+    },
+    {
+      "name": "librosa",
+      "installed": false,
+      "versions": {
+        "pypi_latest": "1.0.1"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": false,
+      "smoke_test": {
+        "status": "SKIPPED_DISK_BUDGET",
+        "reason": "Pulls numba 0.68.1 + llvmlite 0.50.0 (~125 MB unpacked), which would exceed the 600 MB .venv cap; DSP needs are fully covered by scipy.signal, soundfile, pedalboard, and strauss."
+      },
+      "headless_wav_snippet": null,
+      "best_fit_variability": [
+        "Audio feature extraction / phase-vocoder time-stretching if ever required"
+      ],
+      "caveats": "Requires Python >=3.12; installable later if phase-vocoder time-stretching is needed and disk budget allows."
+    },
+    {
+      "name": "WebAudio API (Browser Native)",
+      "installed": true,
+      "versions": {
+        "spec": "W3C Web Audio API (ES2023+ browsers)"
+      },
+      "mac_arm64_wheel": true,
+      "headless_wav_verified": false,
+      "smoke_test": {
+        "status": "DESIGN_SPEC",
+        "reason": "Native browser runtime for live touchscreen multi-star polyphonic synthesis."
+      },
+      "headless_wav_snippet": "const ctx = new AudioContext();\nmodes.forEach(({f_hz, amp}) => {\n  const osc = ctx.createOscillator(), g = ctx.createGain();\n  osc.type = 'sine'; osc.frequency.value = f_hz;\n  g.gain.setValueAtTime(0.0001, ctx.currentTime);\n  g.gain.exponentialRampToValueAtTime(amp, ctx.currentTime + 0.08);\n  osc.connect(g).connect(masterBus); osc.start();\n});",
+      "best_fit_variability": [
+        "Live interactive touchscreen synthesis of all ~1,000+ Pleiades stars from compact JSON modal/rotation tables",
+        "Multi-touch stereo-panned chords across the Pleiades sky map"
+      ],
+      "caveats": "Requires a user gesture (pointerdown/touchstart) to resume AudioContext on iOS/macOS Safari and Chrome."
+    }
+  ],
+  "astronomy_stack": {
+    "lightkurve": "2.6.0",
+    "astropy": "8.0.3",
+    "astroquery": "0.4.12",
+    "pyvo": "1.10.0",
+    "matplotlib": "3.11.2",
+    "pandas": "2.3.3",
+    "Pillow": "13.0.0",
+    "smoke_test_status": "PASS",
+    "lomb_scargle_recovered_cpd": 0.82
+  }
+}

@@ -1,0 +1,1593 @@
+{
+  "calibration": {
+    "scheme": "Universal Cosmic Power-of-Two Transposition f_audio = 2^25 * nu_Hz",
+    "cosmic_octaves_N": 25,
+    "speedup_factor": 33554432,
+    "alpha_univ_hz_per_cpd": 388.361481,
+    "seven_sisters_3octave_band_hz": [
+      130.81,
+      1046.5
+    ],
+    "seven_sisters_3octave_band_cpd": [
+      0.3368,
+      2.6947
+    ],
+    "common_audible_passband_hz": [
+      28.0,
+      18500.0
+    ]
+  },
+  "progression_4_4": [
+    {
+      "order": 1,
+      "name": "Pleione",
+      "epic_id": 200007773,
+      "v_mag": 5.09,
+      "sp_type": "B8Vne",
+      "bar": 1,
+      "beat_start": 1,
+      "beats": 2,
+      "note_value": "minim",
+      "pan": -0.408,
+      "notes": [
+        {
+          "freq_cpd": 1.7324,
+          "amp_ppm": 589.3,
+          "phase_rad": 2.9708,
+          "freq_hz": 672.8,
+          "midi": 76,
+          "step_c4": 9,
+          "is_sharp": false,
+          "note_symbol": "E5",
+          "pitch_class": "E",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "E 24 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 1.7605,
+          "amp_ppm": 1241.9,
+          "phase_rad": -1.8755,
+          "freq_hz": 683.71,
+          "midi": 77,
+          "step_c4": 10,
+          "is_sharp": false,
+          "note_symbol": "F5",
+          "pitch_class": "F",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "F 24 octaves below Middle C"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Taygeta",
+      "epic_id": 200007772,
+      "v_mag": 4.3,
+      "sp_type": "B6IV",
+      "bar": 1,
+      "beat_start": 3,
+      "beats": 2,
+      "note_value": "minim",
+      "pan": 0.337,
+      "notes": [
+        {
+          "freq_cpd": 0.4184,
+          "amp_ppm": 116.6,
+          "phase_rad": -2.1685,
+          "freq_hz": 162.49,
+          "midi": 52,
+          "step_c4": -5,
+          "is_sharp": false,
+          "note_symbol": "E3",
+          "pitch_class": "E",
+          "octaves_below_c4": 26,
+          "cosmic_desc": "E 26 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 0.4449,
+          "amp_ppm": 152.7,
+          "phase_rad": 1.4883,
+          "freq_hz": 172.78,
+          "midi": 53,
+          "step_c4": -4,
+          "is_sharp": false,
+          "note_symbol": "F3",
+          "pitch_class": "F",
+          "octaves_below_c4": 26,
+          "cosmic_desc": "F 26 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 0.6384,
+          "amp_ppm": 143.2,
+          "phase_rad": 3.0429,
+          "freq_hz": 247.93,
+          "midi": 59,
+          "step_c4": -1,
+          "is_sharp": false,
+          "note_symbol": "B3",
+          "pitch_class": "B",
+          "octaves_below_c4": 26,
+          "cosmic_desc": "B 26 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 1.3557,
+          "amp_ppm": 96.5,
+          "phase_rad": -1.1188,
+          "freq_hz": 526.5,
+          "midi": 72,
+          "step_c4": 7,
+          "is_sharp": false,
+          "note_symbol": "C5",
+          "pitch_class": "C",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "C 24 octaves below Middle C"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "name": "Merope",
+      "epic_id": 200007770,
+      "v_mag": 4.18,
+      "sp_type": "B6IVe",
+      "bar": 2,
+      "beat_start": 1,
+      "beats": 2,
+      "note_value": "minim",
+      "pan": 0.123,
+      "notes": [
+        {
+          "freq_cpd": 0.9082,
+          "amp_ppm": 97.0,
+          "phase_rad": -1.4797,
+          "freq_hz": 352.71,
+          "midi": 65,
+          "step_c4": 3,
+          "is_sharp": false,
+          "note_symbol": "F4",
+          "pitch_class": "F",
+          "octaves_below_c4": 25,
+          "cosmic_desc": "F 25 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 2.0487,
+          "amp_ppm": 1540.9,
+          "phase_rad": -0.5586,
+          "freq_hz": 795.64,
+          "midi": 79,
+          "step_c4": 11,
+          "is_sharp": false,
+          "note_symbol": "G5",
+          "pitch_class": "G",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "G 24 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 4.0834,
+          "amp_ppm": 225.9,
+          "phase_rad": -2.8165,
+          "freq_hz": 1585.84,
+          "midi": 91,
+          "step_c4": 18,
+          "is_sharp": false,
+          "note_symbol": "G6",
+          "pitch_class": "G",
+          "octaves_below_c4": 23,
+          "cosmic_desc": "G 23 octaves below Middle C"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "name": "Maia",
+      "epic_id": 200007771,
+      "v_mag": 3.87,
+      "sp_type": "B7III",
+      "bar": 2,
+      "beat_start": 3,
+      "beats": 2,
+      "note_value": "minim",
+      "pan": 0.221,
+      "notes": [
+        {
+          "freq_cpd": 0.0972,
+          "amp_ppm": 1477.6,
+          "phase_rad": -1.5954,
+          "freq_hz": 37.75,
+          "midi": 26,
+          "step_c4": -20,
+          "is_sharp": false,
+          "note_symbol": "D1",
+          "pitch_class": "D",
+          "octaves_below_c4": 28,
+          "cosmic_desc": "D 28 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 0.1944,
+          "amp_ppm": 84.7,
+          "phase_rad": -3.0406,
+          "freq_hz": 75.5,
+          "midi": 38,
+          "step_c4": -13,
+          "is_sharp": false,
+          "note_symbol": "D2",
+          "pitch_class": "D",
+          "octaves_below_c4": 27,
+          "cosmic_desc": "D 27 octaves below Middle C"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "name": "Electra",
+      "epic_id": 200007769,
+      "v_mag": 3.7,
+      "sp_type": "B6IIIe",
+      "bar": 3,
+      "beat_start": 1,
+      "beats": 2,
+      "note_value": "minim",
+      "pan": 0.396,
+      "notes": [
+        {
+          "freq_cpd": 0.8584,
+          "amp_ppm": 39.1,
+          "phase_rad": 2.9875,
+          "freq_hz": 333.37,
+          "midi": 64,
+          "step_c4": 2,
+          "is_sharp": false,
+          "note_symbol": "E4",
+          "pitch_class": "E",
+          "octaves_below_c4": 25,
+          "cosmic_desc": "E 25 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 0.9031,
+          "amp_ppm": 54.0,
+          "phase_rad": 2.3519,
+          "freq_hz": 350.73,
+          "midi": 65,
+          "step_c4": 3,
+          "is_sharp": false,
+          "note_symbol": "F4",
+          "pitch_class": "F",
+          "octaves_below_c4": 25,
+          "cosmic_desc": "F 25 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 1.9377,
+          "amp_ppm": 30.8,
+          "phase_rad": 1.0421,
+          "freq_hz": 752.53,
+          "midi": 78,
+          "step_c4": 10,
+          "is_sharp": true,
+          "note_symbol": "F\u266f5",
+          "pitch_class": "F\u266f",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "F\u266f 24 octaves below Middle C"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "name": "Atlas",
+      "epic_id": 200007768,
+      "v_mag": 3.63,
+      "sp_type": "B8III",
+      "bar": 3,
+      "beat_start": 3,
+      "beats": 2,
+      "note_value": "minim",
+      "pan": -0.405,
+      "notes": [
+        {
+          "freq_cpd": 0.4119,
+          "amp_ppm": 1566.6,
+          "phase_rad": 0.9358,
+          "freq_hz": 159.97,
+          "midi": 51,
+          "step_c4": -6,
+          "is_sharp": true,
+          "note_symbol": "D\u266f3",
+          "pitch_class": "D\u266f",
+          "octaves_below_c4": 26,
+          "cosmic_desc": "D\u266f 26 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 0.8237,
+          "amp_ppm": 826.2,
+          "phase_rad": -2.6145,
+          "freq_hz": 319.89,
+          "midi": 63,
+          "step_c4": 1,
+          "is_sharp": true,
+          "note_symbol": "D\u266f4",
+          "pitch_class": "D\u266f",
+          "octaves_below_c4": 25,
+          "cosmic_desc": "D\u266f 25 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 1.3406,
+          "amp_ppm": 1131.0,
+          "phase_rad": 2.9847,
+          "freq_hz": 520.64,
+          "midi": 72,
+          "step_c4": 7,
+          "is_sharp": false,
+          "note_symbol": "C5",
+          "pitch_class": "C",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "C 24 octaves below Middle C"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "name": "Alcyone",
+      "epic_id": 200007767,
+      "v_mag": 2.87,
+      "sp_type": "B7IIIe",
+      "bar": 4,
+      "beat_start": 1,
+      "beats": 4,
+      "note_value": "semibreve",
+      "pan": -0.091,
+      "notes": [
+        {
+          "freq_cpd": 0.436,
+          "amp_ppm": 158.6,
+          "phase_rad": 1.7544,
+          "freq_hz": 169.33,
+          "midi": 52,
+          "step_c4": -5,
+          "is_sharp": false,
+          "note_symbol": "E3",
+          "pitch_class": "E",
+          "octaves_below_c4": 26,
+          "cosmic_desc": "E 26 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 0.7922,
+          "amp_ppm": 50.6,
+          "phase_rad": 1.4283,
+          "freq_hz": 307.66,
+          "midi": 63,
+          "step_c4": 1,
+          "is_sharp": true,
+          "note_symbol": "D\u266f4",
+          "pitch_class": "D\u266f",
+          "octaves_below_c4": 25,
+          "cosmic_desc": "D\u266f 25 octaves below Middle C"
+        },
+        {
+          "freq_cpd": 1.6871,
+          "amp_ppm": 39.9,
+          "phase_rad": 1.2248,
+          "freq_hz": 655.2,
+          "midi": 76,
+          "step_c4": 9,
+          "is_sharp": false,
+          "note_symbol": "E5",
+          "pitch_class": "E",
+          "octaves_below_c4": 24,
+          "cosmic_desc": "E 24 octaves below Middle C"
+        }
+      ]
+    }
+  ],
+  "ensemble_track": {
+    "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/seven_sisters_4_4_chord_progression.wav",
+    "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/seven_sisters_4_4_chord_progression.m4a",
+    "time_signature": "4/4",
+    "tempo_bpm": 60.0,
+    "bars": 4,
+    "structure": "6 minim chords (faintest Pleione -> Atlas) + 1 final semibreve chord (brightest Alcyone)"
+  },
+  "showcase_stars": [
+    {
+      "name": "Alcyone",
+      "slug": "alcyone",
+      "tic_id": 125755072,
+      "epic_id": 200007767,
+      "sp_type": "B7III",
+      "g_mag": 2.77,
+      "ra_deg": 56.87125,
+      "dec_deg": 24.104944,
+      "x_disp": 961.56,
+      "y_disp": 960.93,
+      "var_type": "spb",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B7IIIe (V=2.87) \u2014 Be / SPB star",
+      "dom_freq_cpd": 0.436,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 169.33,
+      "note_symbol": "E3",
+      "musical_note": "E3 (+47c)",
+      "fit_stats": {
+        "n_pts": 3289,
+        "n_modes": 18,
+        "raw_rms_ppm": 371.33,
+        "resid_rms_ppm": 322.39,
+        "chi2_over_N": 0.78
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 0.436,
+          "amp_ppm": 161.98,
+          "phase_rad": 1.8252,
+          "snr": 28.29
+        },
+        {
+          "freq_cpd": 0.12,
+          "amp_ppm": 150.51,
+          "phase_rad": 0.1804,
+          "snr": 26.29
+        },
+        {
+          "freq_cpd": 0.45344,
+          "amp_ppm": 53.31,
+          "phase_rad": 3.0183,
+          "snr": 9.31
+        },
+        {
+          "freq_cpd": 0.23327,
+          "amp_ppm": 49.19,
+          "phase_rad": 0.9779,
+          "snr": 8.59
+        },
+        {
+          "freq_cpd": 0.17265,
+          "amp_ppm": 47.78,
+          "phase_rad": 1.2338,
+          "snr": 8.35
+        },
+        {
+          "freq_cpd": 1.6871,
+          "amp_ppm": 43.43,
+          "phase_rad": 1.247,
+          "snr": 7.59
+        },
+        {
+          "freq_cpd": 0.7922,
+          "amp_ppm": 42.63,
+          "phase_rad": 1.4702,
+          "snr": 7.45
+        },
+        {
+          "freq_cpd": 0.8084,
+          "amp_ppm": 36.23,
+          "phase_rad": -1.8128,
+          "snr": 6.33
+        },
+        {
+          "freq_cpd": 0.5798,
+          "amp_ppm": 36.23,
+          "phase_rad": -0.3373,
+          "snr": 6.33
+        },
+        {
+          "freq_cpd": 0.1482,
+          "amp_ppm": 32.94,
+          "phase_rad": -1.277,
+          "snr": 5.75
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/alcyone/alcyone_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "E",
+      "octaves_below_c4": 26,
+      "cosmic_desc": "E 26 octaves below Middle C"
+    },
+    {
+      "name": "Atlas",
+      "slug": "atlas",
+      "tic_id": 346626216,
+      "epic_id": 200007768,
+      "sp_type": "B8III",
+      "g_mag": 3.53,
+      "ra_deg": 57.290667,
+      "dec_deg": 24.053222,
+      "x_disp": 277.61,
+      "y_disp": 1044.83,
+      "var_type": "spb",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B8III (V=3.63) \u2014 SPB star",
+      "dom_freq_cpd": 0.4119,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 159.97,
+      "note_symbol": "D\u266f3",
+      "musical_note": "D\u266f3 (+48c)",
+      "fit_stats": {
+        "n_pts": 3292,
+        "n_modes": 13,
+        "raw_rms_ppm": 1552.36,
+        "resid_rms_ppm": 417.16,
+        "chi2_over_N": 0.73
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 0.4119,
+          "amp_ppm": 1560.3,
+          "phase_rad": 0.937,
+          "snr": 189.5
+        },
+        {
+          "freq_cpd": 1.3406,
+          "amp_ppm": 1134.16,
+          "phase_rad": 2.9824,
+          "snr": 137.74
+        },
+        {
+          "freq_cpd": 0.8237,
+          "amp_ppm": 831.73,
+          "phase_rad": -2.6155,
+          "snr": 101.01
+        },
+        {
+          "freq_cpd": 0.12,
+          "amp_ppm": 106.18,
+          "phase_rad": 1.7352,
+          "snr": 12.9
+        },
+        {
+          "freq_cpd": 0.7627,
+          "amp_ppm": 99.68,
+          "phase_rad": 0.2725,
+          "snr": 12.11
+        },
+        {
+          "freq_cpd": 0.14712,
+          "amp_ppm": 85.18,
+          "phase_rad": 1.2514,
+          "snr": 10.34
+        },
+        {
+          "freq_cpd": 0.17743,
+          "amp_ppm": 72.53,
+          "phase_rad": 0.7407,
+          "snr": 8.81
+        },
+        {
+          "freq_cpd": 0.20775,
+          "amp_ppm": 53.73,
+          "phase_rad": 0.4817,
+          "snr": 6.53
+        },
+        {
+          "freq_cpd": 1.2365,
+          "amp_ppm": 51.32,
+          "phase_rad": 2.6023,
+          "snr": 6.23
+        },
+        {
+          "freq_cpd": 2.6827,
+          "amp_ppm": 41.64,
+          "phase_rad": 0.4597,
+          "snr": 5.06
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/atlas/atlas_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "D\u266f",
+      "octaves_below_c4": 26,
+      "cosmic_desc": "D\u266f 26 octaves below Middle C"
+    },
+    {
+      "name": "Electra",
+      "slug": "electra",
+      "tic_id": 385509348,
+      "epic_id": 200007769,
+      "sp_type": "B6IIIe",
+      "g_mag": 3.64,
+      "ra_deg": 56.219,
+      "dec_deg": 24.113139,
+      "x_disp": 2023.35,
+      "y_disp": 955.53,
+      "var_type": "spb",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B6IIIe (V=3.70) \u2014 Be / SPB star",
+      "dom_freq_cpd": 0.9031,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 350.73,
+      "note_symbol": "F4",
+      "musical_note": "F4 (+7c)",
+      "fit_stats": {
+        "n_pts": 3284,
+        "n_modes": 11,
+        "raw_rms_ppm": 327.21,
+        "resid_rms_ppm": 315.29,
+        "chi2_over_N": 0.78
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 0.12,
+          "amp_ppm": 75.03,
+          "phase_rad": 0.8576,
+          "snr": 15.43
+        },
+        {
+          "freq_cpd": 0.9031,
+          "amp_ppm": 53.4,
+          "phase_rad": 2.27,
+          "snr": 10.98
+        },
+        {
+          "freq_cpd": 0.14553,
+          "amp_ppm": 49.34,
+          "phase_rad": 0.5853,
+          "snr": 10.15
+        },
+        {
+          "freq_cpd": 0.8584,
+          "amp_ppm": 40.38,
+          "phase_rad": 2.9494,
+          "snr": 8.3
+        },
+        {
+          "freq_cpd": 1.9377,
+          "amp_ppm": 34.57,
+          "phase_rad": 1.1346,
+          "snr": 7.11
+        },
+        {
+          "freq_cpd": 0.17424,
+          "amp_ppm": 28.21,
+          "phase_rad": 0.6538,
+          "snr": 5.8
+        },
+        {
+          "freq_cpd": 0.88579,
+          "amp_ppm": 26.23,
+          "phase_rad": 1.1526,
+          "snr": 5.39
+        },
+        {
+          "freq_cpd": 1.7986,
+          "amp_ppm": 24.99,
+          "phase_rad": 2.1853,
+          "snr": 5.14
+        },
+        {
+          "freq_cpd": 0.9632,
+          "amp_ppm": 18.12,
+          "phase_rad": 2.5159,
+          "snr": 3.73
+        },
+        {
+          "freq_cpd": 1.9183,
+          "amp_ppm": 16.59,
+          "phase_rad": 1.7876,
+          "snr": 3.41
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/electra/electra_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "F",
+      "octaves_below_c4": 25,
+      "cosmic_desc": "F 25 octaves below Middle C"
+    },
+    {
+      "name": "Maia",
+      "slug": "maia",
+      "tic_id": 385589511,
+      "epic_id": 200007771,
+      "sp_type": "B7III",
+      "g_mag": 3.86,
+      "ra_deg": 56.456796,
+      "dec_deg": 24.367541,
+      "x_disp": 1639.76,
+      "y_disp": 497.92,
+      "var_type": "rot",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B7III HgMn (V=3.87) \u2014 10.29 d HgMn star",
+      "dom_freq_cpd": 0.0972,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 37.75,
+      "note_symbol": "D1",
+      "musical_note": "D1 (+48c)",
+      "fit_stats": {
+        "n_pts": 3227,
+        "n_modes": 8,
+        "raw_rms_ppm": 1077.87,
+        "resid_rms_ppm": 202.25,
+        "chi2_over_N": 0.81
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 0.0972,
+          "amp_ppm": 1467.49,
+          "phase_rad": -1.5699,
+          "snr": 276.56
+        },
+        {
+          "freq_cpd": 0.08,
+          "amp_ppm": 125.26,
+          "phase_rad": 0.5208,
+          "snr": 23.61
+        },
+        {
+          "freq_cpd": 0.11405,
+          "amp_ppm": 110.0,
+          "phase_rad": 0.2836,
+          "snr": 20.73
+        },
+        {
+          "freq_cpd": 0.1944,
+          "amp_ppm": 83.57,
+          "phase_rad": -2.9798,
+          "snr": 15.75
+        },
+        {
+          "freq_cpd": 0.13477,
+          "amp_ppm": 55.58,
+          "phase_rad": 2.04,
+          "snr": 10.47
+        },
+        {
+          "freq_cpd": 0.15106,
+          "amp_ppm": 44.81,
+          "phase_rad": -1.3928,
+          "snr": 8.44
+        },
+        {
+          "freq_cpd": 0.2916,
+          "amp_ppm": 14.95,
+          "phase_rad": -1.4044,
+          "snr": 2.82
+        },
+        {
+          "freq_cpd": 0.3888,
+          "amp_ppm": 5.01,
+          "phase_rad": 1.3287,
+          "snr": 0.95
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/maia/maia_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "D",
+      "octaves_below_c4": 28,
+      "cosmic_desc": "D 28 octaves below Middle C"
+    },
+    {
+      "name": "Merope",
+      "slug": "merope",
+      "tic_id": 61139113,
+      "epic_id": 200007770,
+      "sp_type": "B6IV(e)",
+      "g_mag": 4.17,
+      "ra_deg": 56.581608,
+      "dec_deg": 23.948359,
+      "x_disp": 1430.63,
+      "y_disp": 1245.57,
+      "var_type": "spb",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B6IVe (V=4.18) \u2014 Be / SPB star",
+      "dom_freq_cpd": 2.0487,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 795.64,
+      "note_symbol": "G5",
+      "musical_note": "G5 (+26c)",
+      "fit_stats": {
+        "n_pts": 3291,
+        "n_modes": 12,
+        "raw_rms_ppm": 1560.52,
+        "resid_rms_ppm": 1018.4,
+        "chi2_over_N": 1.26
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 2.0487,
+          "amp_ppm": 1442.22,
+          "phase_rad": -0.6831,
+          "snr": 75.18
+        },
+        {
+          "freq_cpd": 2.0263,
+          "amp_ppm": 432.42,
+          "phase_rad": -3.121,
+          "snr": 22.54
+        },
+        {
+          "freq_cpd": 2.0721,
+          "amp_ppm": 344.23,
+          "phase_rad": -2.3809,
+          "snr": 17.94
+        },
+        {
+          "freq_cpd": 2.0132,
+          "amp_ppm": 276.4,
+          "phase_rad": 0.2697,
+          "snr": 14.41
+        },
+        {
+          "freq_cpd": 2.0855,
+          "amp_ppm": 272.0,
+          "phase_rad": 0.6169,
+          "snr": 14.18
+        },
+        {
+          "freq_cpd": 1.98981,
+          "amp_ppm": 245.57,
+          "phase_rad": 0.7721,
+          "snr": 12.8
+        },
+        {
+          "freq_cpd": 4.0834,
+          "amp_ppm": 228.67,
+          "phase_rad": -2.8404,
+          "snr": 11.92
+        },
+        {
+          "freq_cpd": 1.96269,
+          "amp_ppm": 148.23,
+          "phase_rad": 0.9357,
+          "snr": 7.73
+        },
+        {
+          "freq_cpd": 2.11425,
+          "amp_ppm": 108.03,
+          "phase_rad": 0.3375,
+          "snr": 5.63
+        },
+        {
+          "freq_cpd": 1.93556,
+          "amp_ppm": 101.5,
+          "phase_rad": 0.9441,
+          "snr": 5.29
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/merope/merope_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "G",
+      "octaves_below_c4": 24,
+      "cosmic_desc": "G 24 octaves below Middle C"
+    },
+    {
+      "name": "Taygeta",
+      "slug": "taygeta",
+      "tic_id": 385509181,
+      "epic_id": 200007772,
+      "sp_type": "B6IV",
+      "g_mag": 4.24,
+      "ra_deg": 56.302167,
+      "dec_deg": 24.467083,
+      "x_disp": 1892.11,
+      "y_disp": 321.84,
+      "var_type": "spb",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B6IV (V=4.30) \u2014 SPB star",
+      "dom_freq_cpd": 0.6384,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 247.93,
+      "note_symbol": "B3",
+      "musical_note": "B3 (+7c)",
+      "fit_stats": {
+        "n_pts": 3277,
+        "n_modes": 13,
+        "raw_rms_ppm": 423.52,
+        "resid_rms_ppm": 340.87,
+        "chi2_over_N": 1.05
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 0.12,
+          "amp_ppm": 198.56,
+          "phase_rad": 0.0908,
+          "snr": 28.39
+        },
+        {
+          "freq_cpd": 0.4449,
+          "amp_ppm": 149.5,
+          "phase_rad": 1.4975,
+          "snr": 21.38
+        },
+        {
+          "freq_cpd": 0.6384,
+          "amp_ppm": 146.6,
+          "phase_rad": 3.0408,
+          "snr": 20.96
+        },
+        {
+          "freq_cpd": 0.4184,
+          "amp_ppm": 118.53,
+          "phase_rad": -2.1561,
+          "snr": 16.95
+        },
+        {
+          "freq_cpd": 1.3557,
+          "amp_ppm": 96.34,
+          "phase_rad": -1.1397,
+          "snr": 13.77
+        },
+        {
+          "freq_cpd": 0.14712,
+          "amp_ppm": 83.37,
+          "phase_rad": -0.141,
+          "snr": 11.92
+        },
+        {
+          "freq_cpd": 0.21572,
+          "amp_ppm": 51.11,
+          "phase_rad": -2.5446,
+          "snr": 7.31
+        },
+        {
+          "freq_cpd": 0.5577,
+          "amp_ppm": 50.26,
+          "phase_rad": -1.6356,
+          "snr": 7.19
+        },
+        {
+          "freq_cpd": 0.57469,
+          "amp_ppm": 49.85,
+          "phase_rad": -0.1816,
+          "snr": 7.13
+        },
+        {
+          "freq_cpd": 1.1952,
+          "amp_ppm": 44.24,
+          "phase_rad": -2.4677,
+          "snr": 6.33
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/taygeta/taygeta_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "B",
+      "octaves_below_c4": 26,
+      "cosmic_desc": "B 26 octaves below Middle C"
+    },
+    {
+      "name": "Pleione",
+      "slug": "pleione",
+      "tic_id": 346626171,
+      "epic_id": 200007773,
+      "sp_type": "B8Vne",
+      "g_mag": 5.19,
+      "ra_deg": 57.296833,
+      "dec_deg": 24.1365,
+      "x_disp": 269.59,
+      "y_disp": 895.81,
+      "var_type": "spb",
+      "dataset": "K2 HALO+CBV C4",
+      "description": "B8Vne (V=5.09) \u2014 Be / SPB star",
+      "dom_freq_cpd": 1.7605,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 683.71,
+      "note_symbol": "F5",
+      "musical_note": "F5 (-37c)",
+      "fit_stats": {
+        "n_pts": 3292,
+        "n_modes": 9,
+        "raw_rms_ppm": 1303.72,
+        "resid_rms_ppm": 743.74,
+        "chi2_over_N": 0.94
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 1.7605,
+          "amp_ppm": 1231.8,
+          "phase_rad": -1.8592,
+          "snr": 66.32
+        },
+        {
+          "freq_cpd": 1.7324,
+          "amp_ppm": 541.72,
+          "phase_rad": 2.9457,
+          "snr": 29.16
+        },
+        {
+          "freq_cpd": 0.41036,
+          "amp_ppm": 393.3,
+          "phase_rad": 0.6447,
+          "snr": 21.17
+        },
+        {
+          "freq_cpd": 1.7101,
+          "amp_ppm": 266.75,
+          "phase_rad": 0.0712,
+          "snr": 14.36
+        },
+        {
+          "freq_cpd": 1.34208,
+          "amp_ppm": 229.92,
+          "phase_rad": 2.939,
+          "snr": 12.38
+        },
+        {
+          "freq_cpd": 0.2237,
+          "amp_ppm": 210.24,
+          "phase_rad": -2.2758,
+          "snr": 11.32
+        },
+        {
+          "freq_cpd": 0.1216,
+          "amp_ppm": 192.08,
+          "phase_rad": 1.4981,
+          "snr": 10.34
+        },
+        {
+          "freq_cpd": 0.32,
+          "amp_ppm": 172.48,
+          "phase_rad": 2.2361,
+          "snr": 9.29
+        },
+        {
+          "freq_cpd": 0.7352,
+          "amp_ppm": 131.19,
+          "phase_rad": 0.1021,
+          "snr": 7.06
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/pleione/pleione_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "F",
+      "octaves_below_c4": 24,
+      "cosmic_desc": "F 24 octaves below Middle C"
+    },
+    {
+      "name": "V650 Tau",
+      "slug": "v650_tau",
+      "tic_id": 440681425,
+      "epic_id": 211044267,
+      "sp_type": "A3Van",
+      "g_mag": 7.75,
+      "ra_deg": 56.86189,
+      "dec_deg": 23.678127,
+      "x_disp": 968.77,
+      "y_disp": 1724.12,
+      "var_type": "dsct",
+      "dataset": "TESS SPOC S42\u201344",
+      "description": "A3Van (V=7.77) \u2014 \u03b4 Scuti star",
+      "dom_freq_cpd": 32.64066,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 12676.38,
+      "note_symbol": "G9",
+      "musical_note": "G9 (+18c)",
+      "fit_stats": {
+        "n_pts": 44446,
+        "n_modes": 20,
+        "raw_rms_ppm": 2889.65,
+        "resid_rms_ppm": 1835.17,
+        "chi2_over_N": 7.34
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 32.64066,
+          "amp_ppm": 2026.26,
+          "phase_rad": -1.6129,
+          "snr": 174.17
+        },
+        {
+          "freq_cpd": 17.04426,
+          "amp_ppm": 1585.82,
+          "phase_rad": -1.535,
+          "snr": 136.31
+        },
+        {
+          "freq_cpd": 35.57089,
+          "amp_ppm": 1016.03,
+          "phase_rad": 0.9024,
+          "snr": 87.34
+        },
+        {
+          "freq_cpd": 32.70818,
+          "amp_ppm": 762.76,
+          "phase_rad": -2.9051,
+          "snr": 65.57
+        },
+        {
+          "freq_cpd": 32.61365,
+          "amp_ppm": 614.86,
+          "phase_rad": 0.9889,
+          "snr": 52.85
+        },
+        {
+          "freq_cpd": 32.57314,
+          "amp_ppm": 583.21,
+          "phase_rad": 2.9965,
+          "snr": 50.13
+        },
+        {
+          "freq_cpd": 18.43511,
+          "amp_ppm": 538.26,
+          "phase_rad": -2.702,
+          "snr": 46.27
+        },
+        {
+          "freq_cpd": 32.77569,
+          "amp_ppm": 510.98,
+          "phase_rad": -1.5254,
+          "snr": 43.92
+        },
+        {
+          "freq_cpd": 32.47862,
+          "amp_ppm": 473.52,
+          "phase_rad": -1.9688,
+          "snr": 40.7
+        },
+        {
+          "freq_cpd": 24.10653,
+          "amp_ppm": 410.41,
+          "phase_rad": -0.922,
+          "snr": 35.28
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v650_tau/v650_tau_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "G",
+      "octaves_below_c4": 20,
+      "cosmic_desc": "G 20 octaves below Middle C"
+    },
+    {
+      "name": "V624 Tau",
+      "slug": "v624_tau",
+      "tic_id": 405483817,
+      "epic_id": 211088007,
+      "sp_type": "A7III",
+      "g_mag": 8.19,
+      "ra_deg": 55.93025,
+      "dec_deg": 24.374389,
+      "x_disp": 2495.2,
+      "y_disp": 490.95,
+      "var_type": "dsct",
+      "dataset": "TESS SPOC S42\u201344",
+      "description": "A7III (V=8.22) \u2014 \u03b4 Scuti star",
+      "dom_freq_cpd": 39.02776,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 15156.88,
+      "note_symbol": "A\u266f9",
+      "musical_note": "A\u266f9 (+28c)",
+      "fit_stats": {
+        "n_pts": 44445,
+        "n_modes": 20,
+        "raw_rms_ppm": 1753.07,
+        "resid_rms_ppm": 1055.25,
+        "chi2_over_N": 3.19
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 39.02776,
+          "amp_ppm": 1398.14,
+          "phase_rad": -0.082,
+          "snr": 223.56
+        },
+        {
+          "freq_cpd": 35.71943,
+          "amp_ppm": 629.9,
+          "phase_rad": 1.3016,
+          "snr": 100.72
+        },
+        {
+          "freq_cpd": 20.98725,
+          "amp_ppm": 487.95,
+          "phase_rad": 0.1124,
+          "snr": 78.02
+        },
+        {
+          "freq_cpd": 35.34134,
+          "amp_ppm": 416.51,
+          "phase_rad": 2.2187,
+          "snr": 66.6
+        },
+        {
+          "freq_cpd": 18.8132,
+          "amp_ppm": 399.93,
+          "phase_rad": -1.9022,
+          "snr": 63.95
+        },
+        {
+          "freq_cpd": 45.72543,
+          "amp_ppm": 352.66,
+          "phase_rad": 1.6485,
+          "snr": 56.39
+        },
+        {
+          "freq_cpd": 42.28207,
+          "amp_ppm": 347.31,
+          "phase_rad": -1.6077,
+          "snr": 55.53
+        },
+        {
+          "freq_cpd": 38.96024,
+          "amp_ppm": 316.45,
+          "phase_rad": 1.2045,
+          "snr": 50.6
+        },
+        {
+          "freq_cpd": 39.10878,
+          "amp_ppm": 305.74,
+          "phase_rad": -1.6769,
+          "snr": 48.89
+        },
+        {
+          "freq_cpd": 45.69842,
+          "amp_ppm": 304.14,
+          "phase_rad": -2.3691,
+          "snr": 48.63
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v624_tau/v624_tau_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "A\u266f",
+      "octaves_below_c4": 20,
+      "cosmic_desc": "A\u266f 20 octaves below Middle C"
+    },
+    {
+      "name": "V1210 Tau",
+      "slug": "v1210_tau",
+      "tic_id": 405484093,
+      "epic_id": null,
+      "sp_type": "F0V",
+      "g_mag": 8.33,
+      "ra_deg": 56.767658,
+      "dec_deg": 23.995013,
+      "x_disp": 1128.24,
+      "y_disp": 1159.25,
+      "var_type": "gdor",
+      "dataset": "TESS SPOC S42\u201344",
+      "description": "F0V (G=8.33) \u2014 \u03b3 Doradus star",
+      "dom_freq_cpd": 2.95019,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 1145.74,
+      "note_symbol": "D6",
+      "musical_note": "D6 (-43c)",
+      "fit_stats": {
+        "n_pts": 44439,
+        "n_modes": 20,
+        "raw_rms_ppm": 3005.94,
+        "resid_rms_ppm": 620.99,
+        "chi2_over_N": 1.68
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 2.95019,
+          "amp_ppm": 3322.76,
+          "phase_rad": 2.8288,
+          "snr": 275.76
+        },
+        {
+          "freq_cpd": 3.07112,
+          "amp_ppm": 1871.47,
+          "phase_rad": 1.8139,
+          "snr": 155.32
+        },
+        {
+          "freq_cpd": 3.21935,
+          "amp_ppm": 1017.77,
+          "phase_rad": -2.5516,
+          "snr": 84.47
+        },
+        {
+          "freq_cpd": 3.13548,
+          "amp_ppm": 745.69,
+          "phase_rad": 3.0045,
+          "snr": 61.89
+        },
+        {
+          "freq_cpd": 2.80195,
+          "amp_ppm": 450.29,
+          "phase_rad": 1.101,
+          "snr": 37.37
+        },
+        {
+          "freq_cpd": 2.87022,
+          "amp_ppm": 339.32,
+          "phase_rad": 2.8433,
+          "snr": 28.16
+        },
+        {
+          "freq_cpd": 3.4144,
+          "amp_ppm": 313.94,
+          "phase_rad": 0.4923,
+          "snr": 26.05
+        },
+        {
+          "freq_cpd": 3.18815,
+          "amp_ppm": 248.55,
+          "phase_rad": -2.4106,
+          "snr": 20.63
+        },
+        {
+          "freq_cpd": 3.32468,
+          "amp_ppm": 230.13,
+          "phase_rad": 1.609,
+          "snr": 19.1
+        },
+        {
+          "freq_cpd": 2.88582,
+          "amp_ppm": 214.27,
+          "phase_rad": -1.7973,
+          "snr": 17.78
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/v1210_tau/v1210_tau_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "D",
+      "octaves_below_c4": 23,
+      "cosmic_desc": "D 23 octaves below Middle C"
+    },
+    {
+      "name": "Active K Dwarf",
+      "slug": "active_k_dwarf",
+      "tic_id": 35156091,
+      "epic_id": 211063000,
+      "sp_type": "K3V",
+      "g_mag": 12.3,
+      "ra_deg": 57.2055,
+      "dec_deg": 23.97732,
+      "x_disp": 414.54,
+      "y_disp": 1182.42,
+      "var_type": "rot",
+      "dataset": "K2 DR25-K2SCv2+CBV C4",
+      "description": "EPIC 211063000 (G=12.30) \u2014 Spotted K dwarf",
+      "dom_freq_cpd": 1.81795,
+      "octave_shift_m": 0,
+      "alpha_hz_per_cpd": 388.3615,
+      "dom_audio_hz": 706.02,
+      "note_symbol": "F5",
+      "musical_note": "F5 (+19c)",
+      "fit_stats": {
+        "n_pts": 3215,
+        "n_modes": 20,
+        "raw_rms_ppm": 43161.72,
+        "resid_rms_ppm": 3589.98,
+        "chi2_over_N": 0.13
+      },
+      "top_modes": [
+        {
+          "freq_cpd": 1.81795,
+          "amp_ppm": 58885.29,
+          "phase_rad": -1.393,
+          "snr": 688.97
+        },
+        {
+          "freq_cpd": 3.63141,
+          "amp_ppm": 10908.72,
+          "phase_rad": -2.8131,
+          "snr": 127.63
+        },
+        {
+          "freq_cpd": 1.80167,
+          "amp_ppm": 6250.07,
+          "phase_rad": -2.0832,
+          "snr": 73.13
+        },
+        {
+          "freq_cpd": 1.83424,
+          "amp_ppm": 5337.67,
+          "phase_rad": 0.2891,
+          "snr": 62.45
+        },
+        {
+          "freq_cpd": 1.85052,
+          "amp_ppm": 2124.61,
+          "phase_rad": -1.2631,
+          "snr": 24.86
+        },
+        {
+          "freq_cpd": 1.77946,
+          "amp_ppm": 1947.2,
+          "phase_rad": -2.2451,
+          "snr": 22.78
+        },
+        {
+          "freq_cpd": 3.64769,
+          "amp_ppm": 1649.88,
+          "phase_rad": 2.8583,
+          "snr": 19.3
+        },
+        {
+          "freq_cpd": 0.09776,
+          "amp_ppm": 1386.93,
+          "phase_rad": -2.1872,
+          "snr": 16.23
+        },
+        {
+          "freq_cpd": 1.73505,
+          "amp_ppm": 1332.72,
+          "phase_rad": 1.9354,
+          "snr": 15.59
+        },
+        {
+          "freq_cpd": 5.44042,
+          "amp_ppm": 1188.53,
+          "phase_rad": -0.6607,
+          "snr": 13.91
+        }
+      ],
+      "renders": {
+        "faithful_modal_linear": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_1_modal_linear.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_1_modal_linear.m4a"
+        },
+        "faithful_modal_perceptual": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_2_modal_perceptual.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_2_modal_perceptual.m4a"
+        },
+        "strauss_spectralizer_3oct": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_3_strauss_spectralizer.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_3_strauss_spectralizer.m4a"
+        },
+        "phase_vocoder_waveform": {
+          "wav": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_4_phase_vocoder_waveform.wav",
+          "m4a": "/Users/benpope/.gemini/antigravity/scratch/pleiades-sonification/audio/active_k_dwarf/active_k_dwarf_4_phase_vocoder_waveform.m4a"
+        }
+      },
+      "pitch_class": "F",
+      "octaves_below_c4": 24,
+      "cosmic_desc": "F 24 octaves below Middle C"
+    }
+  ]
+}

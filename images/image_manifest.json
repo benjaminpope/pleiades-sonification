@@ -1,0 +1,974 @@
+{
+  "project": "Pleiades (Messier 45) Sonification Touchscreen Display \u2014 Public Image Curatorial Manifest",
+  "generated_by": "scripts/fetch_pleiades_images.py",
+  "total_downloaded_images": 7,
+  "total_size_mb": 19.81,
+  "verification_figure": "wcs_coverage_verification.png",
+  "reference_seven_sisters_white_pope_2017": [
+    {
+      "name": "Electra (17 Tau)",
+      "short": "Electra",
+      "ra_deg": 56.2189,
+      "dec_deg": 24.1133
+    },
+    {
+      "name": "Taygeta (19 Tau)",
+      "short": "Taygeta",
+      "ra_deg": 56.3021,
+      "dec_deg": 24.4673
+    },
+    {
+      "name": "Maia (20 Tau)",
+      "short": "Maia",
+      "ra_deg": 56.4567,
+      "dec_deg": 24.3678
+    },
+    {
+      "name": "Merope (23 Tau)",
+      "short": "Merope",
+      "ra_deg": 56.5816,
+      "dec_deg": 23.9484
+    },
+    {
+      "name": "Alcyone (25 Tau)",
+      "short": "Alcyone",
+      "ra_deg": 56.8712,
+      "dec_deg": 24.1051
+    },
+    {
+      "name": "Atlas (27 Tau)",
+      "short": "Atlas",
+      "ra_deg": 57.2906,
+      "dec_deg": 24.0534
+    },
+    {
+      "name": "Pleione (28 Tau)",
+      "short": "Pleione",
+      "ra_deg": 57.2967,
+      "dec_deg": 24.1367
+    }
+  ],
+  "australian_aao_reference_not_downloaded": {
+    "id": "UKS 18 (often misremembered as UKS 012, which is NGC 6357)",
+    "title": "The Pleiades (Messier 45) Reflection Nebula",
+    "creator": "David Malin (three-colour photographic synthesis) from UK Schmidt Telescope plates by Malcolm Hartley (Oct/Dec 1983)",
+    "facility": "1.2-metre UK Schmidt Telescope (UKST), Siding Spring Observatory, Coonabarabran, NSW \u2014 Anglo-Australian Observatory (now AAO-MQ, Macquarie University)",
+    "canonical_archive_url": "https://images.datacentral.org.au/malin/UKS/018",
+    "archive_status": "images.datacentral.org.au returned 'Site Maintenance' (HTTP 404 on subpaths) during automated check",
+    "licence": "Institutional Copyright (AAO / ROE / David Malin) \u2014 NOT CC BY 4.0 or Public Domain; non-commercial educational display generally permitted with attribution, high-resolution master obtainable internally via AAO-MQ / Macquarie University"
+  },
+  "images": [
+    {
+      "filename": "nasa_esa_hubble_dss2_opo0420a.jpg",
+      "id": "opo0420a / STScI-2004-20",
+      "source_agency": "NASA / ESA (Hubble / STScI / Palomar DSS2)",
+      "title": "Hubble Refines Distance to the Pleiades Star Cluster (Wide-Field DSS2 Composite)",
+      "credit": "NASA, ESA, AURA/Caltech, Palomar Observatory",
+      "licence": "Public Domain (NASA/STScI) / CC BY 4.0 (ESA/Hubble)",
+      "wavelength_regime": "Optical (DSS2 Blue & Red photographic plates, Palomar Oschin Schmidt)",
+      "recommended_role": "primary_optical_backdrop",
+      "source_url": "https://science.nasa.gov/asset/hubble/hubble-refines-distance-to-the-pleiades-star-cluster/",
+      "download_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2004/06/STScI-01EVVEYWX1TA3MGBK5F6EFQVGQ.tif/jcr:content/renditions/4877x3515.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 4877,
+      "height": 3515,
+      "aspect_ratio": 1.387,
+      "megapixels": 17.14,
+      "size_mb": 1.985,
+      "dynamic_range": {
+        "luma_p01": 16.84,
+        "luma_median": 42.34,
+        "luma_p99": 163.84,
+        "luma_p999": 241.01,
+        "saturated_pixel_frac": 0.0,
+        "black_clipped_frac": 0.0
+      },
+      "exif_summary": {
+        "Software": "Adobe Photoshop CS Windows",
+        "DateTime": "2004:05:25 14:24:14"
+      },
+      "embedded_xmp_avm_keys": [
+        "ResourceURL"
+      ],
+      "wcs_source": "fitted_tan_wcs_7_sisters",
+      "avm_wcs": {
+        "source": "fitted_tan_wcs_7_sisters",
+        "CoordinateFrame": "ICRS",
+        "Equinox": "J2000",
+        "CoordsystemProjection": "TAN",
+        "ReferenceValue_deg": [
+          56.715877,
+          24.151779
+        ],
+        "OriginalReferenceDimension_px": [
+          4877.0,
+          3515.0
+        ],
+        "DownloadedDimension_px": [
+          4877,
+          3515
+        ],
+        "ReferencePixel_px": [
+          2438.505,
+          1757.501
+        ],
+        "Scale_deg_per_px": [
+          -0.0002804017446628214,
+          0.00028031786848163603
+        ],
+        "Scale_arcsec_per_px": [
+          1.009,
+          1.009
+        ],
+        "Rotation_deg": -0.7054,
+        "CD_matrix_deg_per_px": [
+          [
+            -0.00028039030385143294,
+            3.4509148837949126e-06
+          ],
+          [
+            2.532965861439775e-06,
+            0.0002802966260527454
+          ]
+        ],
+        "FOV_deg": [
+          1.3675,
+          0.9853
+        ],
+        "fit_rms_px": 7.86,
+        "fit_rms_arcsec": 7.93,
+        "fit_max_err_px": 17.33
+      },
+      "estimated_fov_deg": [
+        1.3675,
+        0.9853
+      ],
+      "covers_all_7_sisters": true,
+      "seven_sisters_check": {
+        "y_convention_verified": "fits_bottom_up",
+        "mean_sister_peak_luma": 248.6,
+        "alt_convention_luma": 218.4,
+        "covers_all_7_sisters": true,
+        "min_edge_margin_frac": 0.1555,
+        "ui_breathing_room_ok": true,
+        "sisters": [
+          {
+            "name": "Electra (17 Tau)",
+            "short": "Electra",
+            "x_px": 4053.5,
+            "y_px": 1906.5,
+            "inside": true,
+            "margin_frac": 0.234,
+            "local_peak_luma": 250.2
+          },
+          {
+            "name": "Taygeta (19 Tau)",
+            "short": "Taygeta",
+            "x_px": 3794.5,
+            "y_px": 642.1,
+            "inside": true,
+            "margin_frac": 0.1827,
+            "local_peak_luma": 249.9
+          },
+          {
+            "name": "Maia (20 Tau)",
+            "short": "Maia",
+            "x_px": 3288.9,
+            "y_px": 993.7,
+            "inside": true,
+            "margin_frac": 0.2827,
+            "local_peak_luma": 249.1
+          },
+          {
+            "name": "Merope (23 Tau)",
+            "short": "Merope",
+            "x_px": 2866.2,
+            "y_px": 2486.8,
+            "inside": true,
+            "margin_frac": 0.2922,
+            "local_peak_luma": 249.8
+          },
+          {
+            "name": "Alcyone (25 Tau)",
+            "short": "Alcyone",
+            "x_px": 1929.9,
+            "y_px": 1919.2,
+            "inside": true,
+            "margin_frac": 0.4537,
+            "local_peak_luma": 246.5
+          },
+          {
+            "name": "Atlas (27 Tau)",
+            "short": "Atlas",
+            "x_px": 561.7,
+            "y_px": 2087.7,
+            "inside": true,
+            "margin_frac": 0.1598,
+            "local_peak_luma": 248.0
+          },
+          {
+            "name": "Pleione (28 Tau)",
+            "short": "Pleione",
+            "x_px": 546.7,
+            "y_px": 1790.3,
+            "inside": true,
+            "margin_frac": 0.1555,
+            "local_peak_luma": 246.4
+          }
+        ]
+      },
+      "notes": "The most widely recognized public-domain optical wide-field portrait of Messier 45, released alongside Soderblom et al. (2005) Hubble FGS parallax work. North up, East left; all seven bright stars sit comfortably inside with >11% edge margins. No embedded AVM XMP; exact TAN WCS fitted here from the Seven Sisters centroids (RMS = 7.93 arcsec / 7.86 px across saturated bright-star cores, isotropic 1.009 arcsec/px scale)."
+    },
+    {
+      "filename": "noirlab_dss_gemini0707b.jpg",
+      "id": "gemini0707b",
+      "source_agency": "NSF NOIRLab / Gemini Observatory (DSS)",
+      "title": "The Pleiades Cluster (Gemini / Digitized Sky Survey Wide Field)",
+      "credit": "Inseok Song / Digitized Sky Survey / NSF NOIRLab / Gemini Observatory",
+      "licence": "CC BY 4.0",
+      "wavelength_regime": "Optical (DSS B 480 nm, R 649 nm, I 825 nm)",
+      "recommended_role": "wide_halo_optical_with_embedded_wcs",
+      "source_url": "https://noirlab.edu/public/images/gemini0707b/",
+      "download_url": "https://storage.noirlab.edu/media/archives/images/publicationjpg/gemini0707b.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 4000,
+      "height": 4000,
+      "aspect_ratio": 1.0,
+      "megapixels": 16.0,
+      "size_mb": 9.14,
+      "dynamic_range": {
+        "luma_p01": 9.04,
+        "luma_median": 48.81,
+        "luma_p99": 162.03,
+        "luma_p999": 245.68,
+        "saturated_pixel_frac": 0.00015,
+        "black_clipped_frac": 0.00018
+      },
+      "exif_summary": {
+        "ImageDescription": "Color composite image of the Pleiades star cluster and surrounding region produced by Inseok Song of the Spitzer Science Center. The image was created by combining B, R and I band images from individual second generation"
+      },
+      "embedded_xmp_avm_keys": [
+        "DatasetID",
+        "Facility",
+        "ID",
+        "Instrument",
+        "MetadataDate",
+        "MetadataVersion",
+        "Publisher",
+        "PublisherID",
+        "ReferenceURL",
+        "ResourceID",
+        "ResourceURL",
+        "Spatial.CoordinateFrame",
+        "Spatial.CoordsystemProjection",
+        "Spatial.Equinox",
+        "Spatial.Quality",
+        "Spatial.ReferenceDimension",
+        "Spatial.ReferencePixel",
+        "Spatial.ReferenceValue",
+        "Spatial.Rotation",
+        "Spatial.Scale",
+        "Spectral.Band",
+        "Spectral.Bandpass",
+        "Spectral.CentralWavelength",
+        "Spectral.ColorAssignment",
+        "Type",
+        "photoshop:Credit"
+      ],
+      "wcs_source": "embedded_xmp",
+      "avm_wcs": {
+        "source": "embedded_xmp",
+        "CoordinateFrame": "ICRS",
+        "Equinox": "J2000",
+        "CoordsystemProjection": "TAN",
+        "ReferenceValue_deg": [
+          56.980525,
+          24.462389
+        ],
+        "OriginalReferenceDimension_px": [
+          4405.0,
+          4405.0
+        ],
+        "DownloadedDimension_px": [
+          4000,
+          4000
+        ],
+        "ReferencePixel_px": [
+          1183.349,
+          2854.541
+        ],
+        "Scale_deg_per_px": [
+          -0.0006882035146423337,
+          0.0006880736080559737
+        ],
+        "Scale_arcsec_per_px": [
+          2.478,
+          2.477
+        ],
+        "Rotation_deg": -0.1951,
+        "FOV_deg": [
+          2.7528,
+          2.7523
+        ]
+      },
+      "estimated_fov_deg": [
+        2.7528,
+        2.7523
+      ],
+      "covers_all_7_sisters": true,
+      "seven_sisters_check": {
+        "y_convention_verified": "fits_bottom_up",
+        "mean_sister_peak_luma": 254.5,
+        "alt_convention_luma": 236.8,
+        "covers_all_7_sisters": true,
+        "min_edge_margin_frac": 0.1904,
+        "ui_breathing_room_ok": true,
+        "sisters": [
+          {
+            "name": "Electra (17 Tau)",
+            "short": "Electra",
+            "x_px": 2190.8,
+            "y_px": 1653.5,
+            "inside": true,
+            "margin_frac": 0.4134,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Taygeta (19 Tau)",
+            "short": "Taygeta",
+            "x_px": 2079.7,
+            "y_px": 1139.2,
+            "inside": true,
+            "margin_frac": 0.2848,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Maia (20 Tau)",
+            "short": "Maia",
+            "x_px": 1875.2,
+            "y_px": 1284.0,
+            "inside": true,
+            "margin_frac": 0.321,
+            "local_peak_luma": 254.4
+          },
+          {
+            "name": "Merope (23 Tau)",
+            "short": "Merope",
+            "x_px": 1709.6,
+            "y_px": 1893.5,
+            "inside": true,
+            "margin_frac": 0.4274,
+            "local_peak_luma": 254.5
+          },
+          {
+            "name": "Alcyone (25 Tau)",
+            "short": "Alcyone",
+            "x_px": 1325.6,
+            "y_px": 1665.2,
+            "inside": true,
+            "margin_frac": 0.3314,
+            "local_peak_luma": 254.8
+          },
+          {
+            "name": "Atlas (27 Tau)",
+            "short": "Atlas",
+            "x_px": 768.9,
+            "y_px": 1738.0,
+            "inside": true,
+            "margin_frac": 0.1922,
+            "local_peak_luma": 254.2
+          },
+          {
+            "name": "Pleione (28 Tau)",
+            "short": "Pleione",
+            "x_px": 761.5,
+            "y_px": 1616.9,
+            "inside": true,
+            "margin_frac": 0.1904,
+            "local_peak_luma": 253.7
+          }
+        ]
+      },
+      "notes": "Clean, unannotated 4000 x 4000 px (9.14 MB) DSS B/R/I mosaic with full embedded AVM WCS (2.75 deg x 2.75 deg FOV, North up, East left). Covers all seven bright stars with >=19% edge margins plus hundreds of surrounding Gaia/K2/TESS cluster halo members."
+    },
+    {
+      "filename": "nasa_wise_pia13121.jpg",
+      "id": "PIA13121 / WISE2010-025",
+      "source_agency": "NASA / JPL-Caltech / UCLA (WISE)",
+      "title": "Seven Sisters Get WISE",
+      "credit": "NASA/JPL-Caltech/UCLA",
+      "licence": "Public Domain (NASA/JPL-Caltech)",
+      "wavelength_regime": "Infrared (WISE W1 3.4 um, W2 4.6 um, W3 12 um, W4 22 um)",
+      "recommended_role": "multiwavelength_ir_toggle",
+      "source_url": "https://science.nasa.gov/photojournal/seven-sisters-get-wise/",
+      "download_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13121/PIA13121.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 4007,
+      "height": 3061,
+      "aspect_ratio": 1.309,
+      "megapixels": 12.27,
+      "size_mb": 1.594,
+      "dynamic_range": {
+        "luma_p01": 10.15,
+        "luma_median": 24.91,
+        "luma_p99": 188.88,
+        "luma_p999": 224.76,
+        "saturated_pixel_frac": 1e-05,
+        "black_clipped_frac": 0.0
+      },
+      "exif_summary": {},
+      "embedded_xmp_avm_keys": [],
+      "wcs_source": "astropix_avm",
+      "avm_wcs": {
+        "source": "astropix_avm",
+        "CoordinateFrame": "ICRS",
+        "Equinox": "J2000",
+        "CoordsystemProjection": "SIN",
+        "ReferenceValue_deg": [
+          56.477089,
+          24.170254
+        ],
+        "OriginalReferenceDimension_px": [
+          4007.0,
+          3061.0
+        ],
+        "DownloadedDimension_px": [
+          4007,
+          3061
+        ],
+        "ReferencePixel_px": [
+          2004.0,
+          1531.0
+        ],
+        "Scale_deg_per_px": [
+          -0.000761111092288,
+          0.000761111092288
+        ],
+        "Scale_arcsec_per_px": [
+          2.74,
+          2.74
+        ],
+        "Rotation_deg": 180.0,
+        "FOV_deg": [
+          3.0498,
+          2.3298
+        ]
+      },
+      "estimated_fov_deg": [
+        3.0498,
+        2.3298
+      ],
+      "covers_all_7_sisters": true,
+      "seven_sisters_check": {
+        "y_convention_verified": "fits_bottom_up",
+        "mean_sister_peak_luma": 251.8,
+        "alt_convention_luma": 136.4,
+        "covers_all_7_sisters": true,
+        "min_edge_margin_frac": 0.3333,
+        "ui_breathing_room_ok": true,
+        "sisters": [
+          {
+            "name": "Electra (17 Tau)",
+            "short": "Electra",
+            "x_px": 1693.4,
+            "y_px": 1455.5,
+            "inside": true,
+            "margin_frac": 0.4755,
+            "local_peak_luma": 254.7
+          },
+          {
+            "name": "Taygeta (19 Tau)",
+            "short": "Taygeta",
+            "x_px": 1793.7,
+            "y_px": 1920.4,
+            "inside": true,
+            "margin_frac": 0.3723,
+            "local_peak_luma": 242.9
+          },
+          {
+            "name": "Maia (20 Tau)",
+            "short": "Maia",
+            "x_px": 1978.6,
+            "y_px": 1789.6,
+            "inside": true,
+            "margin_frac": 0.415,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Merope (23 Tau)",
+            "short": "Merope",
+            "x_px": 2128.5,
+            "y_px": 1238.6,
+            "inside": true,
+            "margin_frac": 0.4046,
+            "local_peak_luma": 254.2
+          },
+          {
+            "name": "Alcyone (25 Tau)",
+            "short": "Alcyone",
+            "x_px": 2475.7,
+            "y_px": 1445.1,
+            "inside": true,
+            "margin_frac": 0.4721,
+            "local_peak_luma": 254.4
+          },
+          {
+            "name": "Atlas (27 Tau)",
+            "short": "Atlas",
+            "x_px": 2979.0,
+            "y_px": 1379.3,
+            "inside": true,
+            "margin_frac": 0.3355,
+            "local_peak_luma": 248.8
+          },
+          {
+            "name": "Pleione (28 Tau)",
+            "short": "Pleione",
+            "x_px": 2985.7,
+            "y_px": 1488.8,
+            "inside": true,
+            "margin_frac": 0.3333,
+            "local_peak_luma": 252.6
+          }
+        ]
+      },
+      "notes": "Striking 3.05 deg x 2.33 deg mid-infrared mosaic showing the warm interstellar dust cloud swept through by the Pleiades. Covers all 7 Sisters with >=33% edge margin. IMPORTANT: Native file has AVM Rotation = 180 deg (South up, East right); rotate 180 deg or WCS-reproject before cross-fading with North-up optical backdrops."
+    },
+    {
+      "filename": "noirlab_wiyn_noao_m45.jpg",
+      "id": "noao-m45",
+      "source_agency": "NSF NOIRLab / KPNO (WIYN 0.9-m)",
+      "title": "M45 Pleiades (WIYN 0.9-metre Mosaic I)",
+      "credit": "NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN",
+      "licence": "CC BY 4.0",
+      "wavelength_regime": "Optical CCD (B 436 nm, V 537 nm, I 805 nm)",
+      "recommended_role": "core_optical_detail_inset_only",
+      "source_url": "https://noirlab.edu/public/images/noao-m45/",
+      "download_url": "https://storage.noirlab.edu/media/archives/images/publicationjpg/noao-m45.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 4000,
+      "height": 2920,
+      "aspect_ratio": 1.37,
+      "megapixels": 11.68,
+      "size_mb": 2.944,
+      "dynamic_range": {
+        "luma_p01": 2.98,
+        "luma_median": 29.09,
+        "luma_p99": 228.02,
+        "luma_p999": 250.23,
+        "saturated_pixel_frac": 0.00019,
+        "black_clipped_frac": 0.00139
+      },
+      "exif_summary": {
+        "Software": "Adobe Photoshop CS3 Macintosh",
+        "DateTime": "2012:08:21 13:12:44",
+        "ImageDescription": "This image was obtained with the wide-field view of the Mosaic camera on the WIYN 0.9-meter telescope on Kitt Peak, Arizona. The Pleiades are an open cluster easily visible to the naked eye. The cluster is dominated by s"
+      },
+      "embedded_xmp_avm_keys": [
+        "DatasetID",
+        "FL.BackgroundLevel",
+        "FL.BlackLevel",
+        "FL.PeakLevel",
+        "FL.ScaledBackgroundLevel",
+        "FL.ScaledPeakLevel",
+        "FL.StretchFunction",
+        "FL.WhiteLevel",
+        "Facility",
+        "ID",
+        "Instrument",
+        "MetadataDate",
+        "MetadataVersion",
+        "Publisher",
+        "PublisherID",
+        "ReferenceURL",
+        "ResourceID",
+        "ResourceURL",
+        "Spatial.CoordinateFrame",
+        "Spatial.CoordsystemProjection",
+        "Spatial.Equinox",
+        "Spatial.Quality",
+        "Spatial.ReferenceDimension",
+        "Spatial.ReferencePixel",
+        "Spatial.ReferenceValue",
+        "Spatial.Rotation",
+        "Spatial.Scale",
+        "Spectral.Band",
+        "Spectral.Bandpass",
+        "Spectral.CentralWavelength",
+        "Spectral.ColorAssignment",
+        "Type",
+        "photoshop:Credit"
+      ],
+      "wcs_source": "embedded_xmp",
+      "avm_wcs": {
+        "source": "embedded_xmp",
+        "CoordinateFrame": "ICRS",
+        "Equinox": "J2000",
+        "CoordsystemProjection": "TAN",
+        "ReferenceValue_deg": [
+          56.554358,
+          24.110073
+        ],
+        "OriginalReferenceDimension_px": [
+          9700.0,
+          7080.0
+        ],
+        "DownloadedDimension_px": [
+          4000,
+          2920
+        ],
+        "ReferencePixel_px": [
+          2032.714,
+          1373.542
+        ],
+        "Scale_deg_per_px": [
+          -0.00028615,
+          0.0002861095890410959
+        ],
+        "Scale_arcsec_per_px": [
+          1.03,
+          1.03
+        ],
+        "Rotation_deg": -90.6991,
+        "FOV_deg": [
+          1.1446,
+          0.8354
+        ]
+      },
+      "estimated_fov_deg": [
+        1.1446,
+        0.8354
+      ],
+      "covers_all_7_sisters": false,
+      "seven_sisters_check": {
+        "y_convention_verified": "fits_bottom_up",
+        "mean_sister_peak_luma": 255.0,
+        "alt_convention_luma": 217.3,
+        "covers_all_7_sisters": false,
+        "min_edge_margin_frac": -0.2808,
+        "ui_breathing_room_ok": false,
+        "sisters": [
+          {
+            "name": "Electra (17 Tau)",
+            "short": "Electra",
+            "x_px": 2031.2,
+            "y_px": 2616.7,
+            "inside": true,
+            "margin_frac": 0.1035,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Taygeta (19 Tau)",
+            "short": "Taygeta",
+            "x_px": 3271.0,
+            "y_px": 2364.2,
+            "inside": true,
+            "margin_frac": 0.19,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Maia (20 Tau)",
+            "short": "Maia",
+            "x_px": 2928.6,
+            "y_px": 1868.4,
+            "inside": true,
+            "margin_frac": 0.3598,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Merope (23 Tau)",
+            "short": "Merope",
+            "x_px": 1467.8,
+            "y_px": 1452.6,
+            "inside": true,
+            "margin_frac": 0.4974,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Alcyone (25 Tau)",
+            "short": "Alcyone",
+            "x_px": 2027.8,
+            "y_px": 535.5,
+            "inside": true,
+            "margin_frac": 0.1834,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Atlas (27 Tau)",
+            "short": "Atlas",
+            "x_px": 1868.5,
+            "y_px": -805.6,
+            "inside": false,
+            "margin_frac": -0.2759,
+            "local_peak_luma": null
+          },
+          {
+            "name": "Pleione (28 Tau)",
+            "short": "Pleione",
+            "x_px": 2159.9,
+            "y_px": -820.0,
+            "inside": false,
+            "margin_frac": -0.2808,
+            "local_peak_luma": null
+          }
+        ]
+      },
+      "notes": "Modern deep CCD B/V/I mosaic with exquisite Merope/Maia dust striations and no Palomar ghost rings, plus embedded AVM WCS. However, native frame is rotated -90.7 deg (North right) with 1.14 deg x 0.84 deg FOV, cropping Atlas (27 Tau) and Pleione (28 Tau) off the top edge."
+    },
+    {
+      "filename": "nasa_spitzer_pia09263.jpg",
+      "id": "PIA09263 / ssc2007-07a1",
+      "source_agency": "NASA / JPL-Caltech (Spitzer Space Telescope)",
+      "title": "The Seven Sisters Pose for Spitzer",
+      "credit": "NASA/JPL-Caltech/J. Stauffer (SSC/Caltech)",
+      "licence": "Public Domain (NASA/JPL-Caltech)",
+      "wavelength_regime": "Infrared (Spitzer IRAC 4.5 & 8.0 um, MIPS 24 um)",
+      "recommended_role": "core_ir_detail_inset_only",
+      "source_url": "https://science.nasa.gov/photojournal/the-seven-sisters-pose-for-spitzer/",
+      "download_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia09/pia09263/PIA09263.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 2855,
+      "height": 2855,
+      "aspect_ratio": 1.0,
+      "megapixels": 8.15,
+      "size_mb": 0.743,
+      "dynamic_range": {
+        "luma_p01": 11.64,
+        "luma_median": 85.55,
+        "luma_p99": 201.1,
+        "luma_p999": 233.87,
+        "saturated_pixel_frac": 2e-05,
+        "black_clipped_frac": 0.0
+      },
+      "exif_summary": {},
+      "embedded_xmp_avm_keys": [],
+      "wcs_source": "astropix_avm",
+      "avm_wcs": {
+        "source": "astropix_avm",
+        "CoordinateFrame": "ICRS",
+        "Equinox": "J2000",
+        "CoordsystemProjection": "TAN",
+        "ReferenceValue_deg": [
+          56.738112,
+          24.17058
+        ],
+        "OriginalReferenceDimension_px": [
+          2855.0,
+          2855.0
+        ],
+        "DownloadedDimension_px": [
+          2855,
+          2855
+        ],
+        "ReferencePixel_px": [
+          1427.5,
+          1427.5
+        ],
+        "Scale_deg_per_px": [
+          -0.00033899253746293086,
+          0.00033899253746293086
+        ],
+        "Scale_arcsec_per_px": [
+          1.22,
+          1.22
+        ],
+        "Rotation_deg": 101.7569,
+        "FOV_deg": [
+          0.9678,
+          0.9678
+        ]
+      },
+      "estimated_fov_deg": [
+        0.9678,
+        0.9678
+      ],
+      "covers_all_7_sisters": false,
+      "seven_sisters_check": {
+        "y_convention_verified": "fits_bottom_up",
+        "mean_sister_peak_luma": 254.8,
+        "alt_convention_luma": 133.6,
+        "covers_all_7_sisters": false,
+        "min_edge_margin_frac": -0.0091,
+        "ui_breathing_room_ok": false,
+        "sisters": [
+          {
+            "name": "Electra (17 Tau)",
+            "short": "Electra",
+            "x_px": 1304.5,
+            "y_px": 24.9,
+            "inside": true,
+            "margin_frac": 0.0087,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Taygeta (19 Tau)",
+            "short": "Taygeta",
+            "x_px": 329.2,
+            "y_px": 460.1,
+            "inside": true,
+            "margin_frac": 0.1153,
+            "local_peak_luma": 254.1
+          },
+          {
+            "name": "Maia (20 Tau)",
+            "short": "Maia",
+            "x_px": 702.1,
+            "y_px": 805.9,
+            "inside": true,
+            "margin_frac": 0.2459,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Merope (23 Tau)",
+            "short": "Merope",
+            "x_px": 1982.0,
+            "y_px": 880.9,
+            "inside": true,
+            "margin_frac": 0.3054,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Alcyone (25 Tau)",
+            "short": "Alcyone",
+            "x_px": 1688.5,
+            "y_px": 1739.0,
+            "inside": true,
+            "margin_frac": 0.3905,
+            "local_peak_luma": 255.0
+          },
+          {
+            "name": "Atlas (27 Tau)",
+            "short": "Atlas",
+            "x_px": 2065.3,
+            "y_px": 2814.7,
+            "inside": true,
+            "margin_frac": 0.0137,
+            "local_peak_luma": 254.7
+          },
+          {
+            "name": "Pleione (28 Tau)",
+            "short": "Pleione",
+            "x_px": 1827.8,
+            "y_px": 2880.0,
+            "inside": false,
+            "margin_frac": -0.0091,
+            "local_peak_luma": null
+          }
+        ]
+      },
+      "notes": "Stunning filamentary Spitzer IRAC+MIPS dust portrait ('fireflies tangled in a silver braid'), but 0.97 deg x 0.97 deg FOV (rotated +101.8 deg) places Pleione just outside the bottom edge (y = 2880 px) and Electra/Atlas within ~1% of the border. Best used as a zoomed IR inset."
+    },
+    {
+      "filename": "eso_brunier_b11.jpg",
+      "id": "b11",
+      "source_agency": "ESO (Australia is an ESO Strategic Partner)",
+      "title": "The Pleiades (ESO / Serge Brunier)",
+      "credit": "ESO/S. Brunier",
+      "licence": "CC BY 4.0",
+      "wavelength_regime": "Optical (wide-field true-colour astrophotography)",
+      "recommended_role": "not_recommended_too_wide_and_lowres",
+      "source_url": "https://www.eso.org/public/images/b11/",
+      "download_url": "https://cdn.eso.org/images/large/b11.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 1574,
+      "height": 1377,
+      "aspect_ratio": 1.143,
+      "megapixels": 2.17,
+      "size_mb": 0.656,
+      "dynamic_range": {
+        "luma_p01": 3.93,
+        "luma_median": 11.93,
+        "luma_p99": 169.22,
+        "luma_p999": 252.15,
+        "saturated_pixel_frac": 0.00021,
+        "black_clipped_frac": 0.00217
+      },
+      "exif_summary": {
+        "ImageDescription": "The Pleiades, also known as the Seven Sisters, is an open cluster of stars located approximately 440 light-years away towards the constellation of Taurus (The Bull), making it the nearest star cluster to Earth. The clust"
+      },
+      "embedded_xmp_avm_keys": [
+        "ID",
+        "MetadataDate",
+        "MetadataVersion",
+        "Publisher",
+        "PublisherID",
+        "ReferenceURL",
+        "ResourceID",
+        "ResourceURL",
+        "Spatial.ReferenceDimension",
+        "Subject.Category",
+        "Type",
+        "photoshop:Credit"
+      ],
+      "wcs_source": "none",
+      "avm_wcs": null,
+      "estimated_fov_deg": null,
+      "covers_all_7_sisters": true,
+      "seven_sisters_check": null,
+      "notes": "Dedicated ESO CC BY 4.0 entry for Messier 45, but visually spans >10 deg of Taurus so the entire Pleiades cluster occupies only ~150 x 150 px in the upper right (1574 x 1377 px total). Unsuitable as a touchscreen cluster backdrop."
+    },
+    {
+      "filename": "eso_ukidss_poss_eso0626b.jpg",
+      "id": "eso0626b",
+      "source_agency": "ESO / UKIDSS / POSS",
+      "title": "Brown Dwarf Candidates in the Pleiades Cluster",
+      "credit": "ESO/UKIDSS and Palomar Observatory Sky Survey Schmidt plates",
+      "licence": "CC BY 4.0",
+      "wavelength_regime": "Optical + Near-IR (POSS Schmidt plates + UKIDSS)",
+      "recommended_role": "not_recommended_annotated_figure",
+      "source_url": "https://www.eso.org/public/images/eso0626b/",
+      "download_url": "https://cdn.eso.org/images/large/eso0626b.jpg",
+      "format": "JPEG",
+      "colour_mode": "RGB",
+      "bits_per_channel": 8,
+      "width": 2444,
+      "height": 1821,
+      "aspect_ratio": 1.342,
+      "megapixels": 4.45,
+      "size_mb": 2.747,
+      "dynamic_range": {
+        "luma_p01": 0.59,
+        "luma_median": 45.65,
+        "luma_p99": 255.0,
+        "luma_p999": 255.0,
+        "saturated_pixel_frac": 0.12376,
+        "black_clipped_frac": 0.01857
+      },
+      "exif_summary": {
+        "ImageDescription": "The large blue image shows an optical picture of the Pleiades star cluster, which lies around 400 light-years from the Sun and is thought to be typical of the regions where stars form in our Galaxy. The three close-up im"
+      },
+      "embedded_xmp_avm_keys": [
+        "ID",
+        "MetadataDate",
+        "MetadataVersion",
+        "Publisher",
+        "PublisherID",
+        "ReferenceURL",
+        "ResourceID",
+        "ResourceURL",
+        "Spatial.ReferenceDimension",
+        "Subject.Category",
+        "Type",
+        "photoshop:Credit"
+      ],
+      "wcs_source": "none",
+      "avm_wcs": null,
+      "estimated_fov_deg": null,
+      "covers_all_7_sisters": true,
+      "seven_sisters_check": null,
+      "notes": "ESO press-release figure with three inset zoom boxes and white callout lines drawn over the cluster; unsuitable as a clean interactive backdrop."
+    }
+  ]
+}

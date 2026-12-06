@@ -1,0 +1,332 @@
+{
+  "provenance": {
+    "catalogue_id": "UKS 18",
+    "wide_field_catalogue_id": "UKS 18a",
+    "title": "The Pleiades cluster of stars (M45)",
+    "creator": "David Malin",
+    "telescope": "1.2-metre UK Schmidt Telescope (UKST), Siding Spring Observatory, NSW",
+    "institution": "Anglo-Australian Observatory (AAO; now Australian Astronomical Optics, Macquarie University)",
+    "plates": "B8960 (IIa-O/GG 385, 30 min), V8826 (IIa-D/GG 495, 30 min), R8935 (098-04/RG 630, 40 min)",
+    "plate_epochs": "1983 October (V/G) and 1983 December (B, R)",
+    "composite_created": "1984-08-17",
+    "copyright": "\u00a9 Australian Astronomical Observatory (AAO) / David Malin",
+    "uks018_wayback_url": "https://web.archive.org/web/20190323195138id_/https://images.datacentral.org.au/malin/UKS/018?img",
+    "uks018_page_wayback_url": "https://web.archive.org/web/20190318122222id_/https://images.datacentral.org.au/malin/UKS/018",
+    "uks018a_wayback_url": "https://web.archive.org/web/2id_/https://images.datacentral.org.au/malin/UKS/018a?img",
+    "uks018a_page_wayback_url": "https://web.archive.org/web/20190318122254id_/https://images.datacentral.org.au/malin/UKS/018a",
+    "uks018_sha256_12": "618b38cecae1",
+    "uks018a_sha256_12": "094ca260865f"
+  },
+  "malin_uks018_north_up_east_left": {
+    "name": "malin_uks018_north_up_east_left",
+    "projection": "TAN",
+    "width": 1000,
+    "height": 800,
+    "crval_deg": [
+      56.75068735342925,
+      24.149487941656513
+    ],
+    "crpix_1based": [
+      500.5,
+      400.5
+    ],
+    "cd_matrix": [
+      [
+        -0.001834815557660556,
+        2.5237238150617027e-05
+      ],
+      [
+        2.754550580062362e-05,
+        0.0018374472441464943
+      ]
+    ],
+    "pixel_scale_arcsec_per_px": 6.6108,
+    "pixel_scale_x_arcsec": 6.6061,
+    "pixel_scale_y_arcsec": 6.6154,
+    "fov_arcmin": [
+      110.1,
+      88.21
+    ],
+    "orientation_det_cd": -3.3720719624303686e-06,
+    "is_east_left_north_up": true,
+    "pa_up_deg": 0.787,
+    "pa_right_deg": 270.86,
+    "n_astrometric_stars": 98,
+    "n_candidates_measured": 98,
+    "rms_px": 0.1722,
+    "rms_x_px": 0.114,
+    "rms_y_px": 0.1291,
+    "median_err_px": 0.1212,
+    "max_inlier_err_px": 0.6127,
+    "rms_arcsec": 1.139,
+    "median_err_arcsec": 0.801,
+    "js_vs_astropy_max_diff_px": 1.205e-11,
+    "all_seven_sisters_inside": true,
+    "seven_sisters_px": {
+      "Alcyone": {
+        "ra_deg": 56.87125,
+        "dec_deg": 24.104944,
+        "x_px": 439.2,
+        "y_px": 422.81,
+        "inside_frame": true,
+        "margin_px": 377.2
+      },
+      "Atlas": {
+        "ra_deg": 57.290667,
+        "dec_deg": 24.053222,
+        "x_px": 230.09,
+        "y_px": 447.34,
+        "inside_frame": true,
+        "margin_px": 230.1
+      },
+      "Electra": {
+        "ra_deg": 56.219,
+        "dec_deg": 24.113139,
+        "x_px": 763.68,
+        "y_px": 422.74,
+        "inside_frame": true,
+        "margin_px": 236.3
+      },
+      "Maia": {
+        "ra_deg": 56.456796,
+        "dec_deg": 24.367541,
+        "x_px": 647.01,
+        "y_px": 282.88,
+        "inside_frame": true,
+        "margin_px": 282.9
+      },
+      "Merope": {
+        "ra_deg": 56.581608,
+        "dec_deg": 23.948359,
+        "x_px": 582.2,
+        "y_px": 510.15,
+        "inside_frame": true,
+        "margin_px": 289.8
+      },
+      "Taygeta": {
+        "ra_deg": 56.302167,
+        "dec_deg": 24.467083,
+        "x_px": 724.34,
+        "y_px": 229.66,
+        "inside_frame": true,
+        "margin_px": 229.7
+      },
+      "Pleione": {
+        "ra_deg": 57.296833,
+        "dec_deg": 24.1365,
+        "x_px": 227.83,
+        "y_px": 401.97,
+        "inside_frame": true,
+        "margin_px": 227.8
+      }
+    }
+  },
+  "malin_uks018_archival_raw": {
+    "name": "malin_uks018_1000x800",
+    "projection": "TAN",
+    "width": 1000,
+    "height": 800,
+    "crval_deg": [
+      56.75069684547949,
+      24.14948116166205
+    ],
+    "crpix_1based": [
+      500.5,
+      400.5
+    ],
+    "cd_matrix": [
+      [
+        -0.0018347703861898497,
+        2.524616867523984e-05
+      ],
+      [
+        2.7500471264990665e-05,
+        0.0018374467868599402
+      ]
+    ],
+    "pixel_scale_arcsec_per_px": 6.6107,
+    "pixel_scale_x_arcsec": 6.6059,
+    "pixel_scale_y_arcsec": 6.6154,
+    "fov_arcmin": [
+      110.1,
+      88.21
+    ],
+    "orientation_det_cd": -3.371987232266514e-06,
+    "is_east_left_north_up": true,
+    "pa_up_deg": 0.787,
+    "pa_right_deg": 270.859,
+    "n_astrometric_stars": 98,
+    "n_candidates_measured": 98,
+    "rms_px": 0.1605,
+    "rms_x_px": 0.1052,
+    "rms_y_px": 0.1212,
+    "median_err_px": 0.1143,
+    "max_inlier_err_px": 0.592,
+    "rms_arcsec": 1.061,
+    "median_err_arcsec": 0.755,
+    "js_vs_astropy_max_diff_px": 1.854e-11,
+    "all_seven_sisters_inside": true,
+    "seven_sisters_px": {
+      "Alcyone": {
+        "ra_deg": 56.87125,
+        "dec_deg": 24.104944,
+        "x_px": 439.2,
+        "y_px": 422.81,
+        "inside_frame": true,
+        "margin_px": 377.2
+      },
+      "Atlas": {
+        "ra_deg": 57.290667,
+        "dec_deg": 24.053222,
+        "x_px": 230.09,
+        "y_px": 447.34,
+        "inside_frame": true,
+        "margin_px": 230.1
+      },
+      "Electra": {
+        "ra_deg": 56.219,
+        "dec_deg": 24.113139,
+        "x_px": 763.69,
+        "y_px": 422.73,
+        "inside_frame": true,
+        "margin_px": 236.3
+      },
+      "Maia": {
+        "ra_deg": 56.456796,
+        "dec_deg": 24.367541,
+        "x_px": 647.02,
+        "y_px": 282.88,
+        "inside_frame": true,
+        "margin_px": 282.9
+      },
+      "Merope": {
+        "ra_deg": 56.581608,
+        "dec_deg": 23.948359,
+        "x_px": 582.2,
+        "y_px": 510.15,
+        "inside_frame": true,
+        "margin_px": 289.9
+      },
+      "Taygeta": {
+        "ra_deg": 56.302167,
+        "dec_deg": 24.467083,
+        "x_px": 724.35,
+        "y_px": 229.65,
+        "inside_frame": true,
+        "margin_px": 229.7
+      },
+      "Pleione": {
+        "ra_deg": 57.296833,
+        "dec_deg": 24.1365,
+        "x_px": 227.82,
+        "y_px": 401.97,
+        "inside_frame": true,
+        "margin_px": 227.8
+      }
+    }
+  },
+  "malin_uks018a_wide_field": {
+    "name": "malin_uks018a_1000x800",
+    "projection": "TAN",
+    "width": 1000,
+    "height": 800,
+    "crval_deg": [
+      56.807219678543376,
+      24.133926306978257
+    ],
+    "crpix_1based": [
+      500.5,
+      400.5
+    ],
+    "cd_matrix": [
+      [
+        -0.003324440529747058,
+        3.625856375959927e-05
+      ],
+      [
+        4.0349902356283874e-05,
+        0.003324765729079058
+      ]
+    ],
+    "pixel_scale_arcsec_per_px": 11.9694,
+    "pixel_scale_x_arcsec": 11.9689,
+    "pixel_scale_y_arcsec": 11.9699,
+    "fov_arcmin": [
+      199.48,
+      159.6
+    ],
+    "orientation_det_cd": -1.1054448971171724e-05,
+    "is_east_left_north_up": true,
+    "pa_up_deg": 0.625,
+    "pa_right_deg": 270.695,
+    "n_astrometric_stars": 137,
+    "n_candidates_measured": 143,
+    "rms_px": 0.2497,
+    "rms_x_px": 0.1866,
+    "rms_y_px": 0.1659,
+    "median_err_px": 0.1474,
+    "max_inlier_err_px": 0.9564,
+    "rms_arcsec": 2.989,
+    "median_err_arcsec": 1.764,
+    "js_vs_astropy_max_diff_px": 8.117e-12,
+    "all_seven_sisters_inside": true,
+    "seven_sisters_px": {
+      "Alcyone": {
+        "ra_deg": 56.87125,
+        "dec_deg": 24.104944,
+        "x_px": 481.83,
+        "y_px": 408.0,
+        "inside_frame": true,
+        "margin_px": 392.0
+      },
+      "Atlas": {
+        "ra_deg": 57.290667,
+        "dec_deg": 24.053222,
+        "x_px": 366.46,
+        "y_px": 421.93,
+        "inside_frame": true,
+        "margin_px": 366.5
+      },
+      "Electra": {
+        "ra_deg": 56.219,
+        "dec_deg": 24.113139,
+        "x_px": 660.92,
+        "y_px": 407.37,
+        "inside_frame": true,
+        "margin_px": 339.1
+      },
+      "Maia": {
+        "ra_deg": 56.456796,
+        "dec_deg": 24.367541,
+        "x_px": 596.27,
+        "y_px": 330.29,
+        "inside_frame": true,
+        "margin_px": 330.3
+      },
+      "Merope": {
+        "ra_deg": 56.581608,
+        "dec_deg": 23.948359,
+        "x_px": 560.91,
+        "y_px": 456.01,
+        "inside_frame": true,
+        "margin_px": 344.0
+      },
+      "Taygeta": {
+        "ra_deg": 56.302167,
+        "dec_deg": 24.467083,
+        "x_px": 638.86,
+        "y_px": 300.73,
+        "inside_frame": true,
+        "margin_px": 300.7
+      },
+      "Pleione": {
+        "ra_deg": 57.296833,
+        "dec_deg": 24.1365,
+        "x_px": 365.13,
+        "y_px": 396.86,
+        "inside_frame": true,
+        "margin_px": 365.1
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Python & OS
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# 3.6 GB MAST cache, NPZ arrays, & large intermediate FITS
+data/
+
+# Self-contained base64 single-file export (local / Dropbox)
+dist/
+
+# Uncompressed 24-bit WAV masters (48 kHz .m4a AAC renders are tracked)
+audio/**/*.wav
+audio/*.wav
+
+# Large unused comparison sky scans
+images/noirlab_*
+images/nasa_*
+images/eso_*
+images/display_*
+images/wcs_coverage_verification.png
+
+# Legacy prototype comparison figures
+figures/pleiades_touchscreen_wcs_overlay.png
+figures/david_malin_mq_heritage_mockup.png
+figures/popup_placement_comparison_2way.png
+figures/circle_colour_comparison_3way.png
