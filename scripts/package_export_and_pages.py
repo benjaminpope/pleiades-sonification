@@ -206,6 +206,36 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
       font-weight: 700;
     }
     .btn-replay:hover { background: #38bdf8; }
+    .badge-silent {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      color: #5eead4;
+      font-size: 9.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .maia-note-box {
+      margin-top: 2px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: rgba(4, 47, 46, 0.72);
+      border: 1px solid rgba(20, 184, 166, 0.60);
+      font-size: 9.4px;
+      line-height: 1.32;
+      color: #ccfbf1;
+    }
+    .maia-note-title {
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 2px;
+      font-size: 9.5px;
+    }
+    .maia-note-body {
+      font-style: italic;
+      color: #cbd5e1;
+    }
     .btn-close {
       padding: 2px 6px;
       border-radius: 4px;
@@ -278,7 +308,7 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
         <span class="brand-badge">Macquarie · AAO-MQ</span>
         <div>
           <h1 class="header-title">Sounds of the Seven Sisters — Pleiades (M45)</h1>
-          <p class="header-sub">Universal cosmic octave scale (sped up 2²⁵× = 25 octaves so every star preserves its true musical note)</p>
+          <p class="header-sub">34 verified asteroseismic pulsators (universal 2²⁵× cosmic octave scale) + Maia (silent HgMn chemical-spot star)</p>
         </div>
       </div>
       <div class="header-actions">
@@ -296,6 +326,7 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
           <div class="pop-top-row">
             <h2 id="popTitle" class="pop-title">Taygeta (19 Tau) · B6IV · SPB star</h2>
             <div class="pop-btns">
+              <span id="silentBadge" class="badge-silent hidden">🔇 Silent</span>
               <button id="btnReplay" title="Replay stellar sound" class="btn-replay">🔊</button>
               <button id="btnClosePop" title="Hide card" class="btn-close">✕</button>
             </div>
@@ -311,6 +342,11 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
         <div>
           <div id="specHeader" class="chart-label">Amplitude [ppm] vs Frequency f [/ d]</div>
           <canvas id="specCanvas" class="chart-canvas chart-sp"></canvas>
+        </div>
+
+        <div id="maiaNoteBox" class="maia-note-box hidden">
+          <div id="maiaNoteTitle" class="maia-note-title">HgMn Chemical Spot Modulation (White et al. 2017 · SONG)</div>
+          <div id="maiaNoteBody" class="maia-note-body">[Placeholder — accompanying explanatory paragraph on the HgMn star phenomenon to be contributed by Dr Tim White.]</div>
         </div>
       </div>
 
@@ -328,12 +364,12 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
     const W = 1000, H = 800;
     const ALPHA_UNIV = CONFIG.alpha_univ_hz_per_cpd || 388.3614815;
     const C3_HZ = 130.8128, C6_HZ = 1046.5023;
-    const SHARED_F_MIN = 0.05, SHARED_F_MAX = 60.0;
+    const SHARED_F_MIN = 0.05, SHARED_F_MAX = 65.0;
     const LOG_F_MIN = Math.log10(SHARED_F_MIN), LOG_F_MAX = Math.log10(SHARED_F_MAX);
     const AUD_LO_HZ = 28.0, AUD_HI_HZ = 18500.0;
     const RING_STROKE = "#60A5FA";
     const RING_GLOW = "rgba(96,165,250,0.22)";
-    const SISTERS_NAMES = new Set(["Pleione", "Taygeta", "Merope", "Maia", "Electra", "Atlas", "Alcyone"]);
+    const SISTERS_NAMES = new Set(["Pleione", "Taygeta", "Merope", "Electra", "Atlas", "Alcyone"]);
 
     let popupVisible = true;
     let activeStar = null;
@@ -486,6 +522,7 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
     }
 
     function playWebAudioUniversal(star, dur = 6.0) {
+      if (!star || star.is_silent) return;
       const ctx = ensureAudioCtx();
       const sr = ctx.sampleRate;
       const now = ctx.currentTime;
@@ -588,6 +625,10 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
 
     function playStar(star) {
       stopAllAudio();
+      if (!star || star.is_silent) {
+        drawCharts();
+        return;
+      }
       const m4aUrl = CONFIG.audio_urls && star.showcase_slug ? CONFIG.audio_urls[star.showcase_slug] : null;
       if (m4aUrl) {
         htmlAudio = new Audio(m4aUrl);
@@ -603,12 +644,37 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
     function updatePopupText(star) {
       const sptClean = (star.sp_type || "").replace(" (phot)", "");
       document.getElementById("popTitle").textContent = `${star.full_name || star.name} · ${sptClean} · ${star.var_class}`;
-      if (star.tic_id === -7) {
-        document.getElementById("popSub").textContent = `f = 0.10–4.08 / d → ${star.cosmic_desc}`;
+      const isMaia = !!star.is_maia_hgmn;
+      const isSilent = !!star.is_silent;
+      document.getElementById("btnReplay").classList.toggle("hidden", isSilent);
+      document.getElementById("silentBadge").classList.toggle("hidden", !isSilent);
+      starPopup.style.borderColor = isMaia ? "#2dd4bf" : "#60A5FA";
+
+      const popSubEl = document.getElementById("popSub");
+      const specHdrEl = document.getElementById("specHeader");
+      const noteBoxEl = document.getElementById("maiaNoteBox");
+
+      if (isMaia) {
+        popSubEl.textContent = "P_rot = 10.29 d chemical spot modulation · No sound (non-asteroseismic)";
+        popSubEl.style.color = "#5eead4";
+        specHdrEl.textContent = `Mn II 475.6 nm EW [pm] vs Time [d from ${(star.hgmn_fig9 && star.hgmn_fig9.start_date) || "3 Nov 2016"}]`;
+        specHdrEl.style.color = "#5eead4";
+        if (star.hgmn_fig9) {
+          document.getElementById("maiaNoteTitle").textContent = star.hgmn_fig9.placeholder_title;
+          document.getElementById("maiaNoteBody").textContent = star.hgmn_fig9.placeholder_text;
+        }
+        noteBoxEl.classList.remove("hidden");
       } else {
-        const fStr = star.dom_freq_cpd >= 10 ? star.dom_freq_cpd.toFixed(2) : star.dom_freq_cpd.toFixed(3);
-        document.getElementById("popSub").textContent =
-          `f = ${fStr} / d → ${star.cosmic_desc}`;
+        popSubEl.style.color = "#93c5fd";
+        specHdrEl.textContent = "Amplitude [ppm] vs Frequency f [/ d]";
+        specHdrEl.style.color = "#e2e8f0";
+        noteBoxEl.classList.add("hidden");
+        if (star.tic_id < 0) {
+          popSubEl.textContent = `f = 0.41–4.08 / d → ${star.cosmic_desc}`;
+        } else {
+          const fStr = star.dom_freq_cpd >= 10 ? star.dom_freq_cpd.toFixed(2) : star.dom_freq_cpd.toFixed(3);
+          popSubEl.textContent = `f = ${fStr} / d → ${star.cosmic_desc}`;
+        }
       }
       document.getElementById("lcHeader").textContent =
         `ΔF/F [ppm] vs Time [d from ${star.lc_start_date || "11 Mar 2015"}]`;
@@ -728,6 +794,90 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
         ctxL.textAlign = "left";
       }
 
+      // Bottom Panel: Either Maia's White et al. (2017) Fig. 9 SONG Mn II 475.6 nm EWs OR Shared-Axis Amplitude Spectrum
+      if (activeStar.is_maia_hgmn && activeStar.hgmn_fig9) {
+        const hg = activeStar.hgmn_fig9;
+        const Wp = wS - pad.l - pad.r, Hp = hS - pad.t - pad.b;
+        const tMaxH = 14.0, yMinH = 1.05, yMaxH = 2.65;
+        const mapXH = (tv) => pad.l + (tv / tMaxH) * Wp;
+        const mapYH = (yv) => pad.t + Hp - ((yv - yMinH) / (yMaxH - yMinH)) * Hp;
+
+        // 31 MCMC posterior draw curves
+        ctxS.strokeStyle = "rgba(94, 234, 212, 0.24)";
+        ctxS.lineWidth = 0.65;
+        (hg.mcmc_draws || []).forEach(dr => {
+          ctxS.beginPath();
+          for (let i = 0; i < dr.t.length; i++) {
+            const px = mapXH(dr.t[i]), py = mapYH(dr.ew_pm[i]);
+            if (i === 0) ctxS.moveTo(px, py); else ctxS.lineTo(px, py);
+          }
+          ctxS.stroke();
+        });
+
+        // Thick MCMC best-fit sinusoid (P = 10.34 +- 0.08 d)
+        if (hg.fit_t && hg.fit_t.length > 2) {
+          ctxS.strokeStyle = "#14b8a6";
+          ctxS.lineWidth = 1.85;
+          ctxS.lineJoin = "round";
+          ctxS.beginPath();
+          for (let i = 0; i < hg.fit_t.length; i++) {
+            const px = mapXH(hg.fit_t[i]), py = mapYH(hg.fit_ew_pm[i]);
+            if (i === 0) ctxS.moveTo(px, py); else ctxS.lineTo(px, py);
+          }
+          ctxS.stroke();
+        }
+
+        // 8 Nightly Hertzsprung SONG observations + 1-sigma error bars + 5-pointed star markers
+        const ot = hg.obs_t || [], oy = hg.obs_ew_pm || [], oe = hg.obs_err_pm || [];
+        ctxS.strokeStyle = "#e2e8f0";
+        ctxS.lineWidth = 0.9;
+        for (let i = 0; i < ot.length; i++) {
+          const px = mapXH(ot[i]);
+          const pyLo = mapYH(oy[i] - oe[i]), pyHi = mapYH(oy[i] + oe[i]);
+          ctxS.beginPath(); ctxS.moveTo(px, pyLo); ctxS.lineTo(px, pyHi); ctxS.stroke();
+          ctxS.beginPath(); ctxS.moveTo(px - 2.2, pyLo); ctxS.lineTo(px + 2.2, pyLo); ctxS.stroke();
+          ctxS.beginPath(); ctxS.moveTo(px - 2.2, pyHi); ctxS.lineTo(px + 2.2, pyHi); ctxS.stroke();
+        }
+        for (let i = 0; i < ot.length; i++) {
+          const px = mapXH(ot[i]), py = mapYH(oy[i]);
+          ctxS.beginPath();
+          for (let k = 0; k < 10; k++) {
+            const rSt = (k % 2 === 0) ? 3.8 : 1.65;
+            const ang = -Math.PI / 2 + (k * Math.PI) / 5;
+            const sxp = px + rSt * Math.cos(ang), syp = py + rSt * Math.sin(ang);
+            if (k === 0) ctxS.moveTo(sxp, syp); else ctxS.lineTo(sxp, syp);
+          }
+          ctxS.closePath();
+          ctxS.fillStyle = "#2dd4bf";
+          ctxS.fill();
+          ctxS.strokeStyle = "#042f2e";
+          ctxS.lineWidth = 0.65;
+          ctxS.stroke();
+        }
+
+        // Axis ticks (1.5, 2.0, 2.5 pm; 2..14 d)
+        ctxS.fillStyle = "#cbd5e1";
+        ctxS.strokeStyle = "#475569";
+        ctxS.lineWidth = 0.8;
+        ctxS.font = "8.8px monospace";
+        ctxS.textAlign = "right";
+        [1.5, 2.0, 2.5].forEach(yv => {
+          const py = mapYH(yv);
+          ctxS.beginPath(); ctxS.moveTo(pad.l - 2.5, py); ctxS.lineTo(pad.l, py); ctxS.stroke();
+          ctxS.fillText(yv.toFixed(1), pad.l - 3.5, py + 3);
+        });
+        ctxS.textAlign = "center";
+        [2, 4, 6, 8, 10, 12, 14].forEach(dv => {
+          const tx = mapXH(dv);
+          if (tx <= wS - 5) {
+            ctxS.beginPath(); ctxS.moveTo(tx, pad.t + Hp); ctxS.lineTo(tx, pad.t + Hp + 2.2); ctxS.stroke();
+            ctxS.fillText(`${dv}`, tx, hS - 1.5);
+          }
+        });
+        ctxS.textAlign = "left";
+        return;
+      }
+
       const fs = activeStar.spec_f || [], amps = activeStar.spec_a || [];
       if (fs.length > 2) {
         const maxA = Math.max(...amps, 5.0);
@@ -816,10 +966,16 @@ ZERO_DEP_KIOSK_HTML = r"""<!DOCTYPE html>
     window.addEventListener("resize", renderSvgStars);
 
     const pillBar = document.getElementById("pillBar");
-    CONFIG.stars.filter(s => s.is_showcase).forEach(s => {
+    CONFIG.stars.filter(s => s.is_showcase || s.is_maia_hgmn).forEach(s => {
       const b = document.createElement("button");
       b.className = "pill-btn";
-      b.textContent = `★ ${s.name} · ${s.pitch_class} (${s.var_class})`;
+      if (s.is_maia_hgmn) {
+        b.style.borderColor = "rgba(45, 212, 191, 0.55)";
+        b.style.color = "#99f6e4";
+        b.textContent = `🔇 ${s.name} · Silent (${s.var_class})`;
+      } else {
+        b.textContent = `★ ${s.name} · ${s.pitch_class} (${s.var_class})`;
+      }
       b.onclick = () => { popupVisible = true; selectAndPlay(s); };
       pillBar.appendChild(b);
     });
@@ -913,6 +1069,7 @@ def main() -> None:
 
     for sr in sonify["showcase_stars"]:
         slug = sr["slug"]
+        assert slug not in ("maia", "active_k_dwarf", "hd_23642"), f"Forbidden non-asteroseismic audio slug leaked: {slug}"
         m4a_src = Path(sr["renders"]["faithful_modal_perceptual"]["m4a"])
         assert m4a_src.exists(), f"Missing studio M4A: {m4a_src}"
         dst_dir = DOCS_DIR / "audio" / slug
