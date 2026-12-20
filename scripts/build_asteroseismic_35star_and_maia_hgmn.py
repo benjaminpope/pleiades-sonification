@@ -97,6 +97,17 @@ SR_STUDIO = 48000
 BEAT_SEC = 1.0
 MAIA_FIG9_SRC_JSON = Path("/tmp/white2017_paper/maia_fig9_mn_ii_extracted.json")
 MAIA_FIG9_DATA_JSON = PROJECT_DIR / "data" / "white2017_maia_mn_ii_fig9.json"
+SIPPY_NPZ = PROJECT_DIR / "data" / "sippy_periodograms_35stars.npz"
+SIPPY_JSON = PROJECT_DIR / "data" / "sippy_basis_summary.json"
+SISTER_EPIC_TO_TIC = {
+    200007767: 125755072,  # Alcyone
+    200007768: 346626216,  # Atlas
+    200007769: 385509348,  # Electra
+    200007770: 61139113,   # Merope
+    200007771: 385589511,  # Maia
+    200007772: 385509181,  # Taygeta
+    200007773: 346626171,  # Pleione
+}
 
 # ---------------------------------------------------------------------------
 # 1. Authoritative 35-Star UKS 18 Target Specification (34 Verified Pulsators + Silent Maia)
@@ -302,34 +313,141 @@ def extract_lc_and_amp_spectrum_clean(
     return lc_t, lc_y, lc_start_date, spec_f, spec_a, modes_out
 
 
+def extract_lc_and_amp_spectrum_from_sippy(
+    tl_in: np.ndarray,
+    yl_in: np.ndarray,
+    fg_in: np.ndarray,
+    amp_in: np.ndarray,
+    eta_in: np.ndarray,
+    phi_in: np.ndarray,
+    is_tess: bool,
+    var_class: str,
+    is_maia: bool,
+    is_merope: bool,
+    is_showcase: bool,
+) -> tuple[list[float], list[float], str, list[float], list[float], list[dict]]:
+    """Extract uniform 10.0 d `sippy.systematics_curve`-detrended light curve + marginalized `sippy` Amplitude Spectrum `A(f)` [ppm]."""
+    tl = np.asarray(tl_in, dtype=np.float64)
+    yl = np.asarray(yl_in, dtype=np.float64) - float(np.median(yl_in))
+    fg_full = np.asarray(fg_in, dtype=np.float64)
+    amp_full = np.asarray(amp_in, dtype=np.float64)
+    eta_full = np.asarray(eta_in, dtype=np.float64)
+    phi_full = np.asarray(phi_in, dtype=np.float64)
+
+    w_days = UNIFORM_LC_DAYS
+    is_high_f_dsct = ("Scuti" in var_class)
+    bin_k = (3 if is_high_f_dsct else 12) if is_tess else 1
+
+    gaps = np.where(np.diff(tl) > 0.30)[0]
+    starts = np.r_[0, gaps + 1]
+    ends = np.r_[gaps, len(tl) - 1]
+    best_b = int(np.argmax(tl[ends] - tl[starts]))
+    seg_s0 = float(tl[starts[best_b]])
+    seg_len = float(tl[ends[best_b]] - seg_s0)
+    w_use = min(w_days, max(seg_len, 1.0))
+    seg_s = seg_s0 + max(0.0, 0.5 * (seg_len - w_use))
+    lc_start_date = format_bjd_date(seg_s, is_tess=is_tess)
+
+    m_seg = (tl >= seg_s) & (tl <= seg_s + w_use)
+    ts_seg = tl[m_seg] - seg_s
+    ys_seg = yl[m_seg] - float(np.median(yl[m_seg]))
+    if bin_k > 1 and len(ts_seg) >= 2 * bin_k:
+        n_trim = (len(ts_seg) // bin_k) * bin_k
+        ts_seg = np.mean(ts_seg[:n_trim].reshape(-1, bin_k), axis=1)
+        ys_seg = np.mean(ys_seg[:n_trim].reshape(-1, bin_k), axis=1)
+
+    lc_t = [round(float(x), 4) for x in ts_seg]
+    lc_y = [round(float(x), 1) for x in ys_seg]
+    f_nyq = float(fg_full[-1])
+
+    modes_out = []
+    if not is_maia:
+        amp_w = amp_full.copy()
+        amp_w[fg_full < 0.20] = 0.0
+        amp_w[eta_full < 0.50] = 0.0
+        if not is_tess:
+            amp_w[(fg_full >= 0.485) & (fg_full <= 0.518)] = 0.0
+            if not is_merope:
+                for kh in (1, 2, 3, 4, 5):
+                    amp_w[np.abs(fg_full - kh * 4.076) <= 0.048] = 0.0
+        if var_class == "SPB / r-mode star":
+            amp_w[fg_full < 0.60] = 0.0
+        elif var_class == "γ Doradus star" and is_tess:
+            amp_w[fg_full < 0.40] = 0.0
+        elif var_class == "δ Scuti star":
+            amp_w[fg_full < 4.5] = 0.0
+
+        df_grid = float(np.median(np.diff(fg_full)))
+        T_eff = max(float(tl[-1] - tl[0]), 1.0)
+        excl_bins = max(int(round(2.5 / (max(T_eff, 1.0) * max(df_grid, 1e-6)))), 8)
+        for _ in range(8):
+            pi = int(np.argmax(amp_w))
+            if amp_w[pi] <= 0:
+                break
+            modes_out.append({
+                "freq_cpd": round(float(fg_full[pi]), 5),
+                "amp_ppm": round(float(amp_w[pi]), 2),
+                "phase_rad": round(float(phi_full[pi]), 4),
+                "leverage": round(float(eta_full[pi]), 3),
+            })
+            amp_w[max(0, pi - excl_bins) : min(len(amp_w), pi + excl_bins + 1)] = 0.0
+
+    n_log_bins = 420 if (is_showcase or is_high_f_dsct) else 280
+    log_edges = np.geomspace(SHARED_F_MIN_CPD, f_nyq, n_log_bins + 1)
+    edge_idx = np.searchsorted(fg_full, log_edges)
+    keep_mask = np.zeros(len(fg_full), dtype=bool)
+    for b_i in range(n_log_bins):
+        i0, i1 = int(edge_idx[b_i]), int(edge_idx[b_i + 1])
+        if i1 > i0:
+            keep_mask[i0 + int(np.argmax(amp_full[i0:i1]))] = True
+
+    a_tmp = amp_full.copy()
+    for _ in range(12 if is_showcase else 8):
+        pk = int(np.argmax(a_tmp))
+        if a_tmp[pk] <= 0:
+            break
+        keep_mask[max(0, pk - 16) : min(len(fg_full), pk + 17)] = True
+        a_tmp[max(0, pk - 22) : min(len(fg_full), pk + 23)] = 0.0
+    keep_mask[0] = True
+    keep_mask[-1] = True
+
+    ik = np.where(keep_mask)[0]
+    spec_f = [round(float(x), 4) for x in fg_full[ik]]
+    spec_a = [round(float(x), 2) for x in amp_full[ik]]
+    return lc_t, lc_y, lc_start_date, spec_f, spec_a, modes_out
+
+
 # ---------------------------------------------------------------------------
 # 2. Six Pulsating SPB Sisters 4-Bar 4/4 Progression (Audio + Engraved Grand Staff Score)
 # ---------------------------------------------------------------------------
 
-def build_six_sisters_progression_chords(cal_npz: np.lib.npyio.NpzFile, malin_wcs: dict, df_fov: pd.DataFrame) -> list[dict]:
-    """Build 6 individual 2-beat minim chords across Bars 1–3 of 4/4 time (Maia excluded!)."""
+def build_six_sisters_progression_chords(sippy_npz: np.lib.npyio.NpzFile, malin_wcs: dict, df_fov: pd.DataFrame) -> list[dict]:
+    """Build 6 individual 2-beat minim chords across Bars 1–3 of 4/4 time from `sippy` marginalized amplitudes & phases (Maia excluded!)."""
     chords = []
     beat_acc = 0
     for idx, (sname, ep, vmag, spt, beats, nval, freqs_w17) in enumerate(SIX_PULSATING_SISTERS):
-        tc = np.asarray(cal_npz[f"t_{ep}"], dtype=np.float64)
-        yc = np.asarray(cal_npz[f"ycor_{ep}"], dtype=np.float64) - float(np.median(cal_npz[f"ycor_{ep}"]))
-        t_ref = float(np.median(tc))
+        tic = SISTER_EPIC_TO_TIC[ep]
+        fg = np.asarray(sippy_npz[f"t{tic}_freqs"], dtype=np.float64)
+        amp_arr = np.asarray(sippy_npz[f"t{tic}_amp_ppm"], dtype=np.float64)
+        phi_arr = np.asarray(sippy_npz[f"t{tic}_phase_audio"], dtype=np.float64)
+        eta_arr = np.asarray(sippy_npz[f"t{tic}_leverage"], dtype=np.float64)
         r_m = df_fov[df_fov["epic_id"] == ep]
         x_m = float(r_m.iloc[0]["x_malin"]) if not r_m.empty else 500.0
         pan = float(np.clip((x_m / malin_wcs["width"] - 0.5) * 1.6, -0.72, 0.72))
 
         notes = []
         for fm in freqs_w17:
-            th = 2.0 * np.pi * fm * (tc - t_ref)
-            X_cs = np.column_stack([np.ones_like(tc), np.cos(th), np.sin(th)])
-            b_cs = np.linalg.lstsq(X_cs, yc, rcond=None)[0]
-            amp = float(np.hypot(b_cs[1], b_cs[2]))
-            phi = float(np.arctan2(-b_cs[2], b_cs[1]))
+            m_loc = np.abs(fg - fm) <= 0.015
+            ip = int(np.flatnonzero(m_loc)[np.argmax(amp_arr[m_loc])])
+            f_use = float(fg[ip])
+            amp = float(amp_arr[ip])
+            phi = float(phi_arr[ip])
             pinf = cosmic_pitch_info(fm)
             notes.append({
-                "freq_cpd": round(fm, 4),
+                "freq_cpd": round(f_use, 4),
                 "amp_ppm": round(amp, 2),
                 "phase_rad": round(phi, 4),
+                "leverage": round(float(eta_arr[ip]), 3),
                 "freq_hz": pinf["f_aud_hz"],
                 "midi": pinf["midi_aud"],
                 "note_symbol": pinf["audio_note"],
@@ -502,10 +620,10 @@ def synthesize_six_sisters_progression(indiv_chords: list[dict]) -> tuple[Path, 
 
 def engrave_4bar_6sister_grand_staff_and_maia_panel(
     chord_specs_7: list[dict],
-    cal_npz: np.lib.npyio.NpzFile,
+    sippy_npz: np.lib.npyio.NpzFile,
     maia_fig9: dict,
 ) -> Path:
-    """Engrave 4-bar 4/4 Grand Staff (6 SPB minims in Bars 1–3 + Bar 4 Tutti semibreve) + 6 SPB spectra + Maia SONG Mn II panel + 2^N optimization."""
+    """Engrave 4-bar 4/4 Grand Staff (6 SPB minims in Bars 1–3 + Bar 4 Tutti semibreve) + 6 `sippy` SPB spectra + Maia SONG Mn II panel + 2^N optimization."""
     fig = plt.figure(figsize=(17.6, 14.5), facecolor="#f8fafc")
     gs = fig.add_gridspec(3, 4, height_ratios=[1.26, 1.0, 1.0], hspace=0.40, wspace=0.26, left=0.048, right=0.982, top=0.925, bottom=0.055)
 
@@ -638,14 +756,11 @@ def engrave_4bar_6sister_grand_staff_and_maia_panel(
         ax_p.set_facecolor("#ffffff")
 
         ep = ch["epic_id"]
+        tic = SISTER_EPIC_TO_TIC[ep]
         sname = ch["name"]
-        tc = np.asarray(cal_npz[f"t_{ep}"], dtype=np.float64)
-        yc = np.asarray(cal_npz[f"ycor_{ep}"], dtype=np.float64)
-        f_nyq = min(0.492 / float(np.median(np.diff(tc))), SHARED_F_MAX_65)
-        fg_loc = np.arange(SHARED_F_MIN_CPD, f_nyq, 1.0 / (10.0 * (tc[-1] - tc[0])))
-        ls_p = LombScargle(tc - np.mean(tc), yc).power(fg_loc, normalization="psd", method="fast")
-        amp_ppm = 2.0 * np.sqrt(np.maximum(ls_p, 0.0) / len(tc))
-        ymax_v = max(float(np.max(amp_ppm[fg_loc >= 0.15])) * 1.32, 60.0)
+        fg_loc = np.asarray(sippy_npz[f"t{tic}_freqs"], dtype=np.float64)
+        amp_ppm = np.asarray(sippy_npz[f"t{tic}_amp_ppm"], dtype=np.float64)
+        ymax_v = max(float(np.max(amp_ppm[fg_loc >= 0.20])) * 1.32, 60.0)
 
         ax_p.axvspan(f_c3, f_c6, color="#dbeafe", alpha=0.65)
         ax_p.fill_between(fg_loc, 0.0, amp_ppm, color="#3b82f6", alpha=0.22)
@@ -702,16 +817,17 @@ def engrave_4bar_6sister_grand_staff_and_maia_panel(
     ax_maia.legend(loc="lower right", fontsize=7.0, framealpha=0.92)
     ax_maia.grid(True, ls=":", alpha=0.35)
 
-    # Panel (h): 2^N Power Optimization across the 6 Pulsating SPB Sisters
+    # Panel (h): 2^N Power Optimization across the 6 Pulsating SPB Sisters (from sippy spectra)
     ax_opt = fig.add_subplot(gs[2, 3])
     ax_opt.set_facecolor("#ffffff")
     ns_grid = np.arange(22, 28)
-    fg_opt = np.linspace(0.15, 8.0, 15000)
+    fg_opt = np.linspace(0.20, 8.0, 15000)
     psd_by_s = {}
     for sname, ep, *_ in SIX_PULSATING_SISTERS:
-        tc = cal_npz[f"t_{ep}"]; yc = cal_npz[f"ycor_{ep}"]
-        ls_o = LombScargle(tc - np.mean(tc), yc).power(fg_opt, normalization="psd", method="fast")
-        psd_by_s[sname] = 4.0 * np.maximum(ls_o, 0.0) / len(tc)
+        tic = SISTER_EPIC_TO_TIC[ep]
+        fg_s = np.asarray(sippy_npz[f"t{tic}_freqs"], dtype=np.float64)
+        amp_s = np.asarray(sippy_npz[f"t{tic}_amp_ppm"], dtype=np.float64)
+        psd_by_s[sname] = np.interp(fg_opt, fg_s, amp_s ** 2)
     tot_denom = sum(np.sum(v) for v in psd_by_s.values())
     frac_tot, frac_mean = [], []
     for n_exp in ns_grid:
@@ -741,7 +857,7 @@ def engrave_4bar_6sister_grand_staff_and_maia_panel(
     ax_opt.grid(True, ls=":", alpha=0.35)
 
     fig.suptitle(
-        "Seven Sisters Progression (6 Pulsating SPB Sisters → Tutti Chord; Maia Silent HgMn) & Spectra ($f_{\\mathrm{audio}} = 2^{25}\\,f$)",
+        "Seven Sisters Progression (6 Pulsating SPB Sisters → Tutti Chord; Maia Silent HgMn) & sippy Spectra ($f_{\\mathrm{audio}} = 2^{25}\\,f$)",
         fontsize=12.6, fontweight="bold", color="#0f172a", y=0.972,
     )
     out_score = FIG_DIR / "seven_sisters_4_4_score_and_periodograms.png"
@@ -751,8 +867,8 @@ def engrave_4bar_6sister_grand_staff_and_maia_panel(
     return out_score
 
 
-def build_six_sister_tutti_pseudo_star(stars: list[dict], cal_npz: np.lib.npyio.NpzFile) -> dict:
-    """Combined pseudo-star record across ONLY the 6 pulsating SPB Sisters for the Bar 4 Tutti finale."""
+def build_six_sister_tutti_pseudo_star(stars: list[dict], sippy_npz: np.lib.npyio.NpzFile) -> dict:
+    """Combined pseudo-star record across ONLY the 6 pulsating SPB Sisters (from `sippy` spectra) for the Bar 4 Tutti finale."""
     puls_names = {s[0] for s in SIX_PULSATING_SISTERS}
     sisters = [s for s in stars if s["name"] in puls_names]
 
@@ -764,11 +880,11 @@ def build_six_sister_tutti_pseudo_star(stars: list[dict], cal_npz: np.lib.npyio.
     fg_u = np.linspace(SHARED_F_MIN_CPD, 24.4, 17500)
     a2_u = np.zeros_like(fg_u)
     for _, ep, *_ in SIX_PULSATING_SISTERS:
-        tc = np.asarray(cal_npz[f"t_{ep}"], dtype=np.float64)
-        yc = np.asarray(cal_npz[f"ycor_{ep}"], dtype=np.float64)
-        ls_p = LombScargle(tc - np.mean(tc), yc).power(fg_u, normalization="psd", method="fast")
-        amp = 2.0 * np.sqrt(np.maximum(ls_p, 0.0) / len(tc))
-        a2_u += (amp ** 2) / 6.0
+        tic = SISTER_EPIC_TO_TIC[ep]
+        fg_s = np.asarray(sippy_npz[f"t{tic}_freqs"], dtype=np.float64)
+        amp_s = np.asarray(sippy_npz[f"t{tic}_amp_ppm"], dtype=np.float64)
+        amp_i = np.interp(fg_u, fg_s, amp_s)
+        a2_u += (amp_i ** 2) / 6.0
     a_u = np.sqrt(a2_u)
 
     log_edges = np.geomspace(SHARED_F_MIN_CPD, 24.4, 421)
@@ -1010,26 +1126,22 @@ def main() -> None:
     fov = df[df["tic_id"].isin(VERIFIED_UKS18_TARGETS.keys())].sort_values("g_mag").reset_index(drop=True)
     assert len(fov) == 35, f"Expected all 35 verified UKS 18 targets, got {len(fov)}"
 
-    # 2. Synthesize 6-Sister SPB Progression Audio + 4-Bar Grand Staff Score
-    with np.load(CAL_79_NPZ) as cal_79:
-        indiv_6 = build_six_sisters_progression_chords(cal_79, malin_wcs, fov)
+    # 2. Synthesize 6-Sister SPB Progression Audio + 4-Bar Grand Staff Score from `sippy`
+    assert SIPPY_NPZ.exists() and SIPPY_JSON.exists(), "Run scripts/run_sippy_periodograms.py first!"
+    sippy_summary = json.loads(SIPPY_JSON.read_text())
+    with np.load(SIPPY_NPZ) as sippy_npz:
+        indiv_6 = build_six_sisters_progression_chords(sippy_npz, malin_wcs, fov)
         _, m4a_prog, tutti_entry = synthesize_six_sisters_progression(indiv_6)
         prog_7 = indiv_6 + [tutti_entry]
-        score_path = engrave_4bar_6sister_grand_staff_and_maia_panel(prog_7, cal_79, maia_fig9)
-    print(f"[2/4] Rendered 6-Sister SPB progression `{m4a_prog.name}` ({m4a_prog.stat().st_size/1024:.1f} KiB) & engraved `{score_path.name}`.")
+        score_path = engrave_4bar_6sister_grand_staff_and_maia_panel(prog_7, sippy_npz, maia_fig9)
+        print(f"[2/4] Rendered 6-Sister SPB progression `{m4a_prog.name}` ({m4a_prog.stat().st_size/1024:.1f} KiB) & engraved `{score_path.name}` from sippy.")
 
-    # 3. Build all 35 UKS 18 Star Records (34 verified pulsators + silent Maia with White+2017 Fig 9 data)
-    showcase_by_tic = {int(r["tic_id"]): r for r in sonify_data["showcase_stars"]}
-    k2_manifest = manifest[manifest["mission_group"] == "K2"].copy()
-    halo_by_epic = {int(r["epic_id"]): r for _, r in k2_manifest[k2_manifest["author"] == "HALO"].iterrows()}
-    k2sc_path_by_epic = {int(r["epic_id"]): str(r["local_path"]) for _, r in k2_manifest[k2_manifest["author"] == "K2SC"].drop_duplicates("epic_id").iterrows()}
-
-    selected_stars = []
-    with fits.open(CBV_FITS, memmap=False) as cbv_hdul:
-        ch_meta, valid_cadencenos, _ = load_cbv_priors_lookup(cbv_hdul)
+        # 3. Build all 35 UKS 18 Star Records (34 verified pulsators + silent Maia with White+2017 Fig 9 data)
+        showcase_by_tic = {int(r["tic_id"]): r for r in sonify_data["showcase_stars"]}
+        selected_stars = []
         for _, row in fov.iterrows():
             tic_i = int(row["tic_id"])
-            var_class, force_tess = VERIFIED_UKS18_TARGETS[tic_i]
+            var_class, _force_tess = VERIFIED_UKS18_TARGETS[tic_i]
             is_maia = (tic_i == 385589511)
             is_show = tic_i in showcase_by_tic
             srec = showcase_by_tic.get(tic_i)
@@ -1042,26 +1154,6 @@ def main() -> None:
                 float(row["bp_rp"]) if pd.notna(row["bp_rp"]) else None,
                 float(row["g_mag"]) if pd.notna(row["g_mag"]) else None,
             )
-
-            use_tess = (ep_i is None) or (force_tess and row["n_tess_files"] > 0)
-            if not use_tess and ep_i is not None:
-                patch_p = PATCH_DIR / f"k2sc_v2_{ep_i}.npz"
-                lc_k2 = (
-                    load_halo_kepler_lc(halo_by_epic[ep_i]["local_path"]) if ep_i in halo_by_epic
-                    else (load_dr25_k2sc_v2_patch_lc(patch_p) if patch_p.exists() else load_archival_k2sc_exact_lc(k2sc_path_by_epic[ep_i]))
-                )
-                if lc_k2 is not None and len(lc_k2) >= 600 and float(lc_k2.meta.get("FLFRCSAP", 1.0)) >= 0.70:
-                    ch_key = (int(lc_k2.meta["MODULE"]), int(lc_k2.meta["OUTPUT"]))
-                    res_cbv = apply_regularized_lk_cbv_corrector(lc_k2, cbv_hdul, ch_meta[ch_key], valid_cadencenos, n_cbvs=N_CBVS_PROD, protect_slow_astro=True)
-                    cm = res_cbv["clean_mask"]
-                    tl = lc_k2.time.value[cm]
-                    crowd_c = float(np.clip(lc_k2.meta.get("CROWDSAP", 1.0), 0.30, 1.0))
-                    yl_cal = ((res_cbv["corrected_lc"].flux.value[cm] / np.median(res_cbv["corrected_lc"].flux.value[cm]) - 1.0) / crowd_c) * 1e6
-                else:
-                    use_tess = True
-
-            if use_tess:
-                tl, yl_cal = load_clean_stitched_spoc_tess(tic_i, row, manifest)
 
             disp_name = clean_star_display_name(row["main_id"], srec["name"] if (is_show and srec) else row["common_name"], row["hd_id"], ep_i, tic_i)
             if is_show and srec:
@@ -1084,8 +1176,18 @@ def main() -> None:
             else:
                 short_name = disp_name.split("(")[0].strip()
 
-            lc_t, lc_y, lc_start_date, spec_f, spec_a, modes_auto = extract_lc_and_amp_spectrum_clean(
-                tl, yl_cal, is_tess=use_tess, var_class=var_class,
+            smeta = sippy_summary["stars"][short_name]
+            use_tess = (smeta["mission"] == "TESS")
+            tl = sippy_npz[f"t{tic_i}_t_clean"]
+            yl_cal = sippy_npz[f"t{tic_i}_y_clean_ppm"]
+            fg_s = sippy_npz[f"t{tic_i}_freqs"]
+            amp_s = sippy_npz[f"t{tic_i}_amp_ppm"]
+            eta_s = sippy_npz[f"t{tic_i}_leverage"]
+            phi_s = sippy_npz[f"t{tic_i}_phase_audio"]
+
+            lc_t, lc_y, lc_start_date, spec_f, spec_a, modes_auto = extract_lc_and_amp_spectrum_from_sippy(
+                tl, yl_cal, fg_s, amp_s, eta_s, phi_s,
+                is_tess=use_tess, var_class=var_class,
                 is_maia=is_maia, is_merope=(short_name == "Merope"),
                 is_showcase=(is_show or is_maia),
             )
@@ -1093,32 +1195,27 @@ def main() -> None:
             if is_maia:
                 modes_compact = []
                 dom_cpd = 0.0972
+                dom_eta = float(sippy_summary["white2017_validation"]["Maia"][0]["eta"])
                 p_inf = {
                     "f_aud_hz": 0.0, "pitch_class": "Silent", "octaves_below_c4": 0,
                     "cosmic_desc": "Silent · HgMn chemical spot (White et al. 2017)",
                     "audio_note": "Silent", "audio_note_cents": "Silent",
                 }
             else:
-                if is_show and srec and not use_tess:
-                    modes_compact = [
-                        {"freq_cpd": round(float(m["freq_cpd"]), 5), "amp_ppm": round(float(m["amp_ppm"]), 2), "phase_rad": round(float(m.get("phase_rad", 0.0)), 4)}
-                        for m in srec["top_modes"][:8]
-                    ]
-                    dom_cpd = float(srec["dom_freq_cpd"])
-                else:
-                    modes_compact = modes_auto
-                    dom_cpd = float(modes_compact[0]["freq_cpd"]) if modes_compact else 1.0
-                    # Sync showcase TESS dSct frequencies (V650 Tau = 32.64 / d, V624 Tau = 39.03 / d) in sonify_data too!
-                    if is_show and srec:
-                        srec["dom_freq_cpd"] = round(dom_cpd, 5)
-                        srec["top_modes"] = modes_compact
+                modes_compact = modes_auto
+                dom_cpd = float(modes_compact[0]["freq_cpd"]) if modes_compact else float(smeta["dom_freq_cpd"])
+                dom_eta = float(modes_compact[0]["leverage"]) if modes_compact else float(smeta["dom_leverage"])
                 p_inf = cosmic_pitch_info(dom_cpd)
                 if is_show and srec:
+                    srec["dom_freq_cpd"] = round(dom_cpd, 5)
+                    srec["top_modes"] = modes_compact
                     srec["dom_audio_hz"] = p_inf["f_aud_hz"]
                     srec["pitch_class"] = p_inf["pitch_class"]
                     srec["octaves_below_c4"] = p_inf["octaves_below_c4"]
                     srec["cosmic_desc"] = p_inf["cosmic_desc"]
                     srec["musical_note"] = p_inf["audio_note_cents"]
+                    srec["periodogram_method"] = "sippy"
+                    srec["basis_source"] = smeta["basis_source"]
 
             rec = {
                 "tic_id": tic_i,
@@ -1129,6 +1226,9 @@ def main() -> None:
                 "var_class": var_class,
                 "is_silent": bool(is_maia),
                 "is_maia_hgmn": bool(is_maia),
+                "periodogram_method": "sippy",
+                "basis_source": smeta["basis_source"],
+                "dom_leverage": round(dom_eta, 3),
                 "ra_deg": round(float(row["ra_deg"]), 5),
                 "dec_deg": round(float(row["dec_deg"]), 5),
                 "x_malin": round(float(row["x_malin"]), 2),
@@ -1173,56 +1273,59 @@ def main() -> None:
                 }
             selected_stars.append(rec)
 
-    selected_stars.sort(key=lambda s: s["g_mag"])
-    assert len(selected_stars) == 35
-    assert sum(1 for s in selected_stars if not s["is_silent"]) == 34
-    assert sum(1 for s in selected_stars if s["is_silent"]) == 1
+        selected_stars.sort(key=lambda s: s["g_mag"])
+        assert len(selected_stars) == 35
+        assert sum(1 for s in selected_stars if not s["is_silent"]) == 34
+        assert sum(1 for s in selected_stars if s["is_silent"]) == 1
 
-    with np.load(CAL_79_NPZ) as cal_79:
-        tutti_star = build_six_sister_tutti_pseudo_star(selected_stars, cal_79)
+        tutti_star = build_six_sister_tutti_pseudo_star(selected_stars, sippy_npz)
 
-    # Re-render V650 Tau & V624 Tau studio 48 kHz .m4a clips on universal 2^25 scale from clean 120s TESS modes so their studio .m4a matches 32.64 / d & 39.03 / d!
+    # Re-render ALL 9 asteroseismic showcase studio 48 kHz .m4a clips from updated `sippy` modes!
     for sr in sonify_data["showcase_stars"]:
-        if sr["slug"] in ("v650_tau", "v624_tau", "v1210_tau"):
-            st_m = next(s for s in selected_stars if s["tic_id"] == int(sr["tic_id"]))
-            pan_s = float(np.clip((st_m["x_malin"] / malin_wcs["width"] - 0.5) * 1.6, -0.75, 0.75))
-            dur_c = 6.0
-            n_c = int(round(dur_c * SR_STUDIO))
-            tc_a = np.arange(n_c, dtype=np.float64) / SR_STUDIO
-            sig = np.zeros(n_c, dtype=np.float64)
-            mds = st_m["modes"][:8]
-            max_a = max(float(m["amp_ppm"]) for m in mds)
-            for m in mds:
-                fh = float(m["freq_cpd"]) * ALPHA_UNIV_HZ_PER_CPD
-                if 28.0 <= fh <= 18500.0:
-                    w = (float(m["amp_ppm"]) / max_a) ** 0.60
-                    sig += w * np.cos(2.0 * np.pi * fh * tc_a + float(m.get("phase_rad", 0.0)))
-            sig /= (np.sqrt(np.mean(sig ** 2)) + 1e-9)
-            env = np.ones(n_c)
-            fn = int(0.08 * SR_STUDIO)
-            env[:fn] = 0.5 * (1.0 - np.cos(np.pi * np.arange(fn) / fn))
-            env[-fn:] = 0.5 * (1.0 - np.cos(np.pi * np.arange(fn)[::-1] / fn))
-            sig = sig * 0.24 * env
-            th_p = 0.25 * np.pi * (pan_s + 1.0)
-            st_wav = np.vstack([sig * np.cos(th_p), sig * np.sin(th_p)]).astype(np.float32)
-            bd = Pedalboard([Reverb(room_size=0.48, damping=0.52, wet_level=0.16, dry_level=0.88), Limiter(threshold_db=-1.0)])
-            mast = bd(st_wav, SR_STUDIO)
-            pk = float(np.max(np.abs(mast)))
-            if pk > 0:
-                mast *= (0.88 / pk)
-            wav_p = Path(sr["renders"]["faithful_modal_perceptual"]["wav"])
-            m4a_p = Path(sr["renders"]["faithful_modal_perceptual"]["m4a"])
-            wav_p.parent.mkdir(parents=True, exist_ok=True)
-            with AudioFile(str(wav_p), "w", SR_STUDIO, num_channels=2) as af:
-                af.write(mast)
-            subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "192000", str(wav_p), str(m4a_p)], check=True)
+        st_m = next(s for s in selected_stars if s["tic_id"] == int(sr["tic_id"]))
+        pan_s = float(np.clip((st_m["x_malin"] / malin_wcs["width"] - 0.5) * 1.6, -0.75, 0.75))
+        dur_c = 6.0
+        n_c = int(round(dur_c * SR_STUDIO))
+        tc_a = np.arange(n_c, dtype=np.float64) / SR_STUDIO
+        sig = np.zeros(n_c, dtype=np.float64)
+        mds = st_m["modes"][:8]
+        max_a = max(float(m["amp_ppm"]) for m in mds)
+        for m in mds:
+            fh = float(m["freq_cpd"]) * ALPHA_UNIV_HZ_PER_CPD
+            if 28.0 <= fh <= 18500.0:
+                w = (float(m["amp_ppm"]) / max_a) ** 0.60
+                if fh > 1200.0:
+                    w *= 0.62
+                sig += w * np.cos(2.0 * np.pi * fh * tc_a + float(m.get("phase_rad", 0.0)))
+        sig /= (np.sqrt(np.mean(sig ** 2)) + 1e-9)
+        env = np.ones(n_c)
+        fn = int(0.08 * SR_STUDIO)
+        env[:fn] = 0.5 * (1.0 - np.cos(np.pi * np.arange(fn) / fn))
+        env[-fn:] = 0.5 * (1.0 - np.cos(np.pi * np.arange(fn)[::-1] / fn))
+        sig = sig * 0.24 * env
+        th_p = 0.25 * np.pi * (pan_s + 1.0)
+        st_wav = np.vstack([sig * np.cos(th_p), sig * np.sin(th_p)]).astype(np.float32)
+        bd = Pedalboard([Reverb(room_size=0.48, damping=0.52, wet_level=0.16, dry_level=0.88), Limiter(threshold_db=-1.0)])
+        mast = bd(st_wav, SR_STUDIO)
+        pk = float(np.max(np.abs(mast)))
+        if pk > 0:
+            mast *= (0.88 / pk)
+        wav_p = Path(sr["renders"]["faithful_modal_perceptual"]["wav"])
+        m4a_p = Path(sr["renders"]["faithful_modal_perceptual"]["m4a"])
+        wav_p.parent.mkdir(parents=True, exist_ok=True)
+        with AudioFile(str(wav_p), "w", SR_STUDIO, num_channels=2) as af:
+            af.write(mast)
+        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "192000", str(wav_p), str(m4a_p)], check=True)
+    print(f"[3/4] Re-rendered {len(sonify_data['showcase_stars'])} showcase studio 48 kHz .m4a clips from sippy modes.")
 
+    sonify_data["periodogram_method"] = "sippy"
     sonify_data["progression_4_4"] = prog_7
     sonify_data["progression_audio_m4a"] = str(m4a_prog)
     sonify_data["tutti_display_star"] = tutti_star
     SONIFY_INDEX_JSON.write_text(json.dumps(sonify_data, indent=2))
 
     touch_bundle = {
+        "periodogram_method": "sippy",
         "calibration": sonify_data["calibration"],
         "progression_4_4": prog_7,
         "tutti_display_star": tutti_star,
@@ -1236,7 +1339,7 @@ def main() -> None:
     TOUCH_JSON.write_text(json.dumps(touch_bundle, separators=(",", ":")))
 
     prev_path = render_4panel_asteroseismic_and_maia_preview(selected_stars, maia_fig9)
-    print(f"[3/4] Saved 35-star asteroseismic `touchscreen_stars.json` & preview `{prev_path.name}` in {time.perf_counter()-t0:.1f}s.")
+    print(f"[4/4] Saved 35-star sippy `touchscreen_stars.json` & preview `{prev_path.name}` in {time.perf_counter()-t0:.1f}s.")
 
 
 if __name__ == "__main__":
